@@ -59,6 +59,16 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #s-home .v3-b4{right:13%;top:31px}
 #s-home .v3-b5{right:1%;top:139px}
 #s-home .v3-b6{right:15%;top:252px}
+#s-home .brandHello{position:absolute;z-index:6;top:10px;left:calc(50% - 140px);background:rgba(255,255,255,.96);color:#191919;text-align:left;white-space:nowrap;font:500 14px/20px "PingFang SC",sans-serif;padding:5px 14px;border:0;border-radius:25px;filter:drop-shadow(0 4px 7px #28353f22);cursor:pointer}
+#s-home .brandHello:after{content:"";position:absolute;right:31px;bottom:-9px;width:22px;height:14px;background:white;clip-path:polygon(0 0,65% 0,100% 100%)}
+#s-home .v3-mascot-halo{margin:0;top:49px;height:276px}
+#s-home .v3-mascot-halo img{height:276px}
+#s-home .greetingPose{inset:0 -63px}
+#s-home .v3-b1{top:69px;left:10%}
+#s-home .v3-b4{top:69px;right:10%}
+#s-home .v3-b2,#s-home .v3-b5{top:157px}
+#s-home .v3-b3,#s-home .v3-b6{top:246px}
+@media(max-width:350px){#s-home .brandHello{left:3%;font-size:13px}#s-home .v3-b1{left:4%}#s-home .v3-b4{right:4%}}
 @keyframes dew{0%,100%{translate:0 2px}50%{translate:0 -2px}}
 #s-home .spark{position:absolute;z-index:9;width:12px;height:12px;pointer-events:none;filter:drop-shadow(0 0 3px #fff5ad)}
 #s-home .spark:before{content:"";position:absolute;inset:0;background:radial-gradient(white 12%,#ffdc71 65%);clip-path:polygon(50% 0,62% 37%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 37%)}
@@ -145,7 +155,13 @@ function rest(){
  waiting=false
  mascot.classList.remove('greeting')
 }
-async function greet(){
+const hello=document.createElement('button')
+hello.className='brandHello'
+hello.innerHTML='在彩虹星球，<br>把自己重新养一遍'
+hello.setAttribute('aria-label','在彩虹星球，把自己重新养一遍。进入小彩虹 AI 对话')
+hello.onclick=()=>App.go('s-ai-chat')
+mascot.before(hello)
+async function greet(duration=1600){
  if(waiting||mascot.classList.contains('greeting'))return
  waiting=true
  try{await poses.decode()}catch{rest();return}
@@ -153,13 +169,21 @@ async function greet(){
  waiting=false
  greeting.style.backgroundPosition=(chosen%4*100/3)+'% '+(chosen>3?100:0)+'%'
  mascot.classList.add('greeting')
- endGreeting=setTimeout(rest,1600)
+ endGreeting=setTimeout(rest,duration)
 }
-mascot.onclick=greet
+mascot.onclick=()=>greet()
 mascot.onkeydown=e=>{
  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)greet()}
 }
-new MutationObserver(()=>{if(!home.classList.contains('active'))rest()}).observe(home,{attributes:true,attributeFilter:['class']})
+let wasActive=false
+function onHome(){
+ const active=home.classList.contains('active')
+ if(active&&!wasActive)greet(6000)
+ if(!active)rest()
+ wasActive=active
+}
+new MutationObserver(onHome).observe(home,{attributes:true,attributeFilter:['class']})
+onHome()
 function show(i){
  draft=i
  model.querySelector('img').src=asset(i)
