@@ -41,22 +41,21 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #s-home .v3-bubble[data-focus-ui]{outline:none!important}
 #s-home .brandHello{position:absolute;z-index:6;top:17px;left:max(2%,calc(50% - 150px));background:#fffffff2;color:#273126;text-align:left;white-space:nowrap;font:400 13px/19px "PingFang SC",sans-serif;padding:8px 14px;border:0;border-radius:22px;filter:drop-shadow(0 3px 6px #28353f17);cursor:pointer}
 #s-home .brandHello:after{content:"";position:absolute;right:14px;bottom:-10px;width:19px;height:14px;background:white;clip-path:polygon(0 0,60% 0,100% 100%)}
-#s-home .v3-stage-arena:not(.welcoming) .brandHello,#s-home .v3-stage-arena.welcoming #v3-mascot-say{visibility:hidden;pointer-events:none}
-#s-home .v3-mascot-halo{margin:0;top:19px;height:300px}
+#s-home .v3-stage-arena:not(.hasNotice) #v3-mascot-say{visibility:hidden;pointer-events:none}
+#s-home .v3-mascot-halo{margin:0;top:57px;height:300px;transform-origin:top center}
 #s-home .v3-mascot-halo img{height:300px}
 #s-home .greetingPose{inset:0 -75px}
-#s-home .v3-stage-arena.welcoming .v3-mascot-halo{top:57px}
-#s-home .v3-stage-arena.welcoming .v3-mascot-shadow{top:345px}
-#s-home .v3-b1,#s-home .v3-b4{top:46px}
-#s-home .v3-b2,#s-home .v3-b5{top:142px}
-#s-home .v3-b3,#s-home .v3-b6{top:238px}
+#s-home .v3-mascot-shadow{top:345px}
+#s-home .v3-b1,#s-home .v3-b4{top:92px}
+#s-home .v3-b2,#s-home .v3-b5{top:184px}
+#s-home .v3-b3,#s-home .v3-b6{top:276px}
 #s-home .v3-b1,#s-home .v3-b3{left:10%}
 #s-home .v3-b4,#s-home .v3-b6{right:10%}
 #s-home .v3-b2{left:1%}
 #s-home .v3-b5{right:1%}
-#s-home .v3-stage-arena.welcoming .v3-b1,#s-home .v3-stage-arena.welcoming .v3-b4{top:92px}
-#s-home .v3-stage-arena.welcoming .v3-b2,#s-home .v3-stage-arena.welcoming .v3-b5{top:184px}
-#s-home .v3-stage-arena.welcoming .v3-b3,#s-home .v3-stage-arena.welcoming .v3-b6{top:276px}
+#s-home .hasNotice .v3-mascot-halo{scale:.87}
+#s-home .hasNotice .v3-mascot-shadow{top:306px}
+#s-home .hasNotice .v3-b3,#s-home .hasNotice .v3-b6{top:259px}
 @media(max-width:350px){#s-home .v3-b1,#s-home .v3-b3{left:4%}#s-home .v3-b4,#s-home .v3-b6{right:4%}}
 @media(prefers-reduced-motion:no-preference){#s-home .v3-bubble,#s-home .v3-mascot-halo,#s-home .v3-mascot-shadow{transition:top .32s ease}}
 @keyframes dew{0%,100%{translate:0 2px}50%{translate:0 -2px}}
@@ -144,7 +143,6 @@ function rest(){
  clearTimeout(endGreeting)
  waiting=false
  mascot.classList.remove('greeting')
- mascot.parentElement.classList.remove('welcoming')
 }
 const hello=document.createElement('button')
 hello.className='brandHello'
@@ -160,7 +158,6 @@ async function greet(duration=1600){
  waiting=false
  greeting.style.backgroundPosition=(chosen%4*100/3)+'% '+(chosen>3?100:0)+'%'
  mascot.classList.add('greeting')
- mascot.parentElement.classList.add('welcoming')
  endGreeting=setTimeout(rest,duration)
 }
 home.addEventListener('click',e=>{if(e.target.closest('.v3-bubble'))rest()},true)
@@ -272,9 +269,10 @@ else home.style.removeProperty('--scene')}})
  document.querySelector('#viewport').append(sheet)
  sheet.onclick=e=>{if(e.target===sheet||e.target.closest('button'))sheet.hidden=true}
  addEventListener('keydown',e=>{if(e.key==='Escape')sheet.hidden=true})
- let current=1,base=1,restore
+ let current=1,base=1,restore,previewInvite=false
  function display(n){
   clearTimeout(restore);current=n
+  arena.classList.toggle('hasNotice',n!==1||previewInvite)
   const [,label,,target]=prompts[n]
   say.innerHTML='<span>'+label+'</span><i aria-hidden="true"><u></u><u></u><u></u><u></u></i>'
   say.setAttribute('aria-label',label+' · '+target)
@@ -300,6 +298,7 @@ else home.style.removeProperty('--scene')}})
   if(!Number.isInteger(n)||n<0||n>5)return
   sheet.hidden=true
   if(!document.querySelector('#s-home.active'))App.go('s-home')
+  previewInvite=n===1
   reset(n===5?'done':n===4?'reward':'mix',n)
   document.querySelector('#s-home .scroll')?.scrollTo(0,0)
  })
@@ -328,6 +327,7 @@ else home.style.removeProperty('--scene')}})
   b.disabled=true
   if(!reduced.matches)await b.animate([{scale:1},{scale:.88},{scale:1.07},{scale:1}],180).finished.catch(()=>{})
   if(id!==epoch)return
+  previewInvite=false
   if(!steps[i]){
    if(i){b.disabled=false;App.go(routes[i]);return}
    steps[i]=1;draw(i);update(6)
@@ -359,6 +359,7 @@ else home.style.removeProperty('--scene')}})
  addEventListener('message',e=>{
   if(e.source!==parent||!Object.hasOwn(modes,e.data?.dewMode))return
   if(!document.querySelector('#s-home.active'))App.go('s-home')
+  previewInvite=false
   reset(e.data.dewMode)
   if(e.data.dewMode==='last')replay=setTimeout(()=>tap(0),650)
  })
