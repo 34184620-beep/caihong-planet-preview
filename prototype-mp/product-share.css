@@ -1,0 +1,42 @@
+#v3-pd-body .v3-pd-info{border-bottom:0}
+#v3-pd-body .v3-pd-store{margin:0;padding:16px;gap:12px;position:relative;background:white}
+#v3-pd-body .v3-pd-store:before{content:"";position:absolute;inset:0 16px auto;border-top:1px solid #eee}
+#v3-pd-body .v3-pd-store :is(img,.store-mark){width:40px;height:40px;border-radius:8px;background:white;padding:0}
+#v3-pd-body .v3-pd-store strong{font-size:16px;font-weight:600}
+#v3-pd-body .v3-pd-store small{font-size:13px;margin:3px 0 0;color:#777}
+#v3-pd-body #v3-pd-store-entry{background:white;color:#2b1d17;border:1px solid #d8d8d8;width:72px;height:32px;padding:0;border-radius:20px;font-size:14px;font-weight:500}
+#productPoster{position:absolute;inset:0;z-index:240;background:linear-gradient(#edf6de,#f7f8f5 70%);display:flex;flex-direction:column;align-items:stretch;color:#2b1d17;padding-top:40px}
+#productPoster[hidden],#posterTip[hidden],#productPoster [hidden]{display:none}
+#productPoster header{text-align:center;line-height:46px;font-weight:600;font-size:18px}
+#productPoster button{color:inherit;background:none;border:0;cursor:pointer}
+#productPoster header button{position:absolute;left:10px;line-height:40px;font-size:32px;width:40px;z-index:1}
+#productPoster .stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size}
+#productPaper{height:min(100cqh,148cqw);width:auto;aspect-ratio:9/16;border-radius:15px;box-shadow:0 5px 18px #213b2117;touch-action:none}
+#productPoster .stage button{position:absolute;left:10px;width:36px;height:36px;border-radius:50%;background:#fffe;font-size:25px;box-shadow:0 2px 12px #0001;z-index:1}
+#productPoster #nextPoster{left:auto;right:10px}
+#productPoster nav{text-align:center;line-height:32px}
+#productPoster nav button{padding:10px 4px}
+#productPoster nav button:after{display:block;content:"";width:6px;height:6px;border-radius:5px;background:#ccc}
+#productPoster nav button[aria-pressed=true]:after{width:18px;background:#365c24}
+#productPoster footer{padding:12px 16px 27px;background:white}
+#productPoster #saveProduct,#productPoster #posterOK{width:100%;height:46px;border-radius:24px;color:#c6f34b;background:#2b1d17;font-size:16px;font-weight:600}
+#posterActions{display:flex;margin-top:13px}
+#posterActions button{flex:1;font-size:12px}
+#posterActions svg{display:block;margin:0 auto 5px;width:38px;height:38px;padding:8px;border-radius:50%;background:#eff6df;fill:none;stroke:#34572e;stroke-width:1.7;stroke-linecap:round}
+#posterTip{position:absolute;inset:0;background:#0006;display:flex;align-items:end;z-index:3}
+#posterTip article{width:100%;background:white;padding:22px 20px 26px;border-radius:20px 20px 0 0}
+#posterTip p,#posterTip input{font-size:14px;color:#666;margin:12px 0 18px;width:100%;line-height:1.6}
+#posterCancel{width:100%;height:44px}
+#productPoster.zoomed :is(nav,footer){display:none}
+#productPoster.zoomed canvas{height:min(100cqh,177cqw)}
+#productPoster{background:#f6f6f4}
+#productPoster header{margin-bottom:6px}
+#productPoster nav{display:flex;justify-content:center;gap:10px;padding:13px 0 14px}
+#productPoster nav button{border-radius:6px;padding:2px;background:white;box-shadow:0 0 0 1px #dededb}
+#productPoster nav button:after{display:none}
+#productPoster nav button[aria-pressed=true]{box-shadow:0 0 0 2px #2b1d17}
+#productPoster nav canvas{display:block;width:27px;height:48px;border-radius:4px}
+#productPaper{border-radius:12px;box-shadow:0 4px 15px #372f2414;transition:opacity .18s}
+#productPoster footer{border-radius:20px 20px 0 0;padding:14px 18px 28px}
+#posterActions svg{stroke:#2b1d17;background:#f6f6f4;width:40px;height:40px}
+#productPoster .stage button{background:#fff;border:1px solid #eee;box-shadow:none}

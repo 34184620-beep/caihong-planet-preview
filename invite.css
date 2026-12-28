@@ -1,0 +1,176 @@
+#phone.inviting{background:#f6f6f3!important;color:#30251e}
+.inviting :is(.status,.nav,#nav){background:white}
+#phone.inviting .act:not(.pale){background:#30221b;color:white;min-height:46px;font-weight:600}
+#phone.inviting .act.pale{background:transparent;color:#675e54}
+#phone.inviting #download.act{background:#30221B;color:#C4EF52;border-radius:999px;font-size:16px;font-weight:600}
+.inviting .gallery canvas{border-radius:12px;box-shadow:0 4px 18px #33241114}
+.inviting .gallery button{color:#53483e;background:white;box-shadow:0 1px 5px #37251110}
+#phone.inviting #screen.posters:after{display:none}
+.inviting .shareActions i{width:34px;height:34px}
+.inviting .shareActions button{color:#41362e;font-size:13px}
+.invBar{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 3px;font-size:14px}
+.invBar button{font-size:13px;color:#64594e;padding:6px}
+.inviting .card{padding:16px;border-radius:16px;margin:10px 0}
+.inviting h3{font-size:16px;font-weight:600}
+.welcome{margin:12px 0 0;padding:24px 16px 52px;border-radius:16px;background:url("01_田野与阡陌.svg") bottom/100% 38px no-repeat,url("06_彩虹小星球.svg") right -12px bottom 15px/152px auto no-repeat,#f8f1dd}
+.welcome h2{font-size:23px;margin:10px 0 5px}
+.welcome span,.welcome p{font-size:13px;color:#675435;margin:0}
+.inviting .perks{row-gap:13px}
+.inviting .perks .ico{background:#f7f6f1;color:#3d322a;width:38px;height:38px;margin-bottom:4px}
+.inviting .goods img{width:84px;height:84px}
+.inviting .goods strong,.inviting .large{color:#32241c;font-size:20px}
+.inviting .inviteBlock small,.inviting .card p{display:block;color:#756b62;font-size:13px;line-height:1.7;margin:8px 0 0}
+.inviting .initial{background:#f5f0df;color:#594429}
+.inviting .win{background:url("01_田野与阡陌.svg") bottom/100% 55px no-repeat,url("03_彩虹光晕.svg") center 0/280px auto no-repeat,#fff;padding:30px 0 72px;margin:12px 0;border-radius:18px}
+.inviting .win h2{color:#30251e;font-size:22px}
+.inviting .win p{color:#71665a;font-size:14px}
+.joinSeal{display:block;margin:0 auto 19px;width:100px;height:100px;border-radius:50%;background:url("彩虹社员品牌绿效果稿.png") 84.04% 47.04%/341.8% 162.78% no-repeat}
+.inviting .tag{color:#526137;background:#f2f5e7}
+.inviting .inviteCard img{object-fit:contain;background:#faf6ea}
+#phone.inviting #screen:not(.posters):after{margin:14px auto 0;height:24px}
+#phone.inviting .perks{padding:10px 0 0;row-gap:10px}
+#phone.inviting .perks .ico{height:34px;width:34px}
+.inviting .welcome{padding:20px 16px 47px}
+#phone.inviting .win{background-image:url("01_田野与阡陌.svg"),linear-gradient(#ffffffb8,#ffffffb8),url("03_彩虹光晕.svg");background-position:bottom,center,center top;background-size:100% 55px,100% 100%,280px auto}
+#phone.inviting .inviteBlock{background:white;border:none}
+#phone.inviting .inviteBlock strong{color:#30251e}
+#phone.inviting .gallery button{background:transparent;box-shadow:none;color:#796f64}
+#phone.inviting .invBar b{font-weight:500;color:#6a625b;font-size:13px}
+#phone.inviting #screen.posters .dots{visibility:hidden;height:8px;padding:0}
+#phone.inviting #download svg{stroke:currentColor}
+#phone.inviting #download.act:active{background:#443128}
+#phone.inviting .welcome{padding:12px 17px 14px;background:url("06_彩虹小星球.svg") right 3px bottom 5px/45% auto no-repeat,url("03_彩虹光晕.svg") right -30px bottom 8px/60% auto no-repeat,linear-gradient(#cef0fa,#eefaf1);background-blend-mode:normal,soft-light,normal}
+.welcome span{display:flex;align-items:center;gap:5px;color:#374339}
+.welcome span img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid white}
+.welcome h2{margin:6px 0 8px;color:#18483d;font:900 clamp(22px,6.7cqw,26px)/1.3 "Songti SC","STSong",serif;letter-spacing:1px;transform:rotate(-2deg);transform-origin:left}
+.welcome h2:after{content:"";display:block;width:4.25em;height:5px;border-top:3px solid #ebbb51;border-radius:55%;position:absolute;top:96%;left:0;transform:rotate(-1deg)}
+.welcome p em{display:block;font:500 14px/21px "Kaiti SC","STKaiti","Songti SC",serif;letter-spacing:.4px}
+.welcome p em:nth-child(2){padding-left:7px}
+.welcome p em:nth-child(3){padding-left:17px}
+.welcome p em:nth-child(4){padding-left:27px}
+.welcome p strong{font-weight:800;color:#255444}
+.welcome span{font-weight:400;font-size:12px}
+.welcome span b{font-size:14px}
+.welcome p{line-height:1.5;color:#405342}
+.aboutJoin{color:#71645a;font-size:13px}
+.inviting .perks .perk{display:grid;justify-items:center;gap:5px;font-size:13px;font-weight:500;color:#30221b}
+.inviting .perks i{background:#f6f5f0;border-radius:14px;display:grid;place-items:center;width:40px;height:40px}
+.inviting .perks svg{width:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#phone.inviting .joinPay.act:not(.pale){height:48px;color:#c4ef52;font-size:16px}
+#phone.inviting .joinPay.act:not(.pale):active{background:#443128}
+#phone.inviting .goods:has(.scalePic) strong{font-size:22px;font-weight:600}
+.scalePic img{display:block}
+#phone.inviting .welcome~.card{padding:12px 16px}
+#phone.inviting #sheet p img{border-radius:12px;margin:6px 0 12px}
+.welcome{container-type:inline-size}.welcome h2{font-size:clamp(20px,7.8cqw,25px)}@container(max-width:290px){.welcome p em{font-size:13px}.welcome p em:nth-child(4){padding-left:20px}}
+#phone.inviting .welcome{background:#e1f8f5 url(invite-bird.png) center/100% 100% no-repeat;position:relative;padding:0;aspect-ratio:2;overflow:hidden}
+.welcome>span{position:absolute;left:5%;top:4%;font:500 3.45cqw/1.2 "Kaiti SC",serif;color:#174832}
+.welcome>span b{font-size:3.9cqw}
+.welcome>span img{width:7cqw;height:7cqw}
+.welcome h2{position:absolute;inset:0;margin:0;font-size:0;transform:none}
+.welcome h2:after{left:10%;top:36%;width:49%;height:7%;transform:rotate(-5deg);border:0;border-top:0.52cqw solid #f9ce38;border-radius:55%}
+.welcome p{position:absolute;left:11%;top:45%;color:#1a4834;transform:rotate(-3deg)}
+.welcome p em:nth-child(n){font:500 3.85cqw/5.25cqw "Kaiti SC","STKaiti","Songti SC",serif;letter-spacing:.13cqw;padding:0}
+.welcome p em:nth-child(2){margin-left:2.5cqw}
+.welcome p em:nth-child(3){margin-left:5cqw}
+.welcome p em:nth-child(4){margin-left:7.5cqw}
+.welcome p strong{position:relative;font-weight:600;color:inherit}
+.welcome p strong:before{content:"";position:absolute;inset:auto -4% 6%;height:.72cqw;background:#ffdb4b;border-radius:80% 30% 70% 25%;z-index:-1;transform:rotate(1deg)}
+#phone.inviting .perks .perk{gap:3px;font-weight:500}
+#phone.inviting .perks i{width:48px;height:44px;border-radius:0;background:transparent url(invite-perks.png) no-repeat -5px -5px/163.5px 109px}
+#phone.inviting .perks .perk:nth-child(2) i{background-position:-57px -3px}
+#phone.inviting .perks .perk:nth-child(3) i{background-position:-111px -5px}
+#phone.inviting .perks .perk:nth-child(4) i{background-position:-4px -52px}
+#phone.inviting .perks .perk:nth-child(5) i{background-position:-56px -52px}
+#phone.inviting .perks .perk:nth-child(6) i{background-position:-109px -52px;filter:saturate(.8)}
+#phone.inviting:has(.welcome){background:#f6f6f4!important;color:#362a23}
+#phone.inviting .welcome~.card{padding:14px 16px;background:#fff}
+#phone.inviting .welcome~.card>h3{font-size:17px;font-weight:600;color:#241e1a}
+.welcome>span{top:3.3%;font-weight:400}
+.welcome>span b{font-weight:700}
+.welcome>span img{width:7.7cqw;height:7.7cqw}
+.welcome p{left:9%}
+.welcome::before{content:"";position:absolute;inset:0;background:url(invite-bird.png) center/100% 100%;mask-image:radial-gradient(ellipse 5% 7% at 82.4% 17.8%,black 80%,transparent);transform-origin:82.4% 17.8%;transform:scale(1.1)}
+#phone.inviting .perks{padding:12px 0 1px;row-gap:13px}
+#phone.inviting .perks .perk{font:500 13px/19px "PingFang SC",sans-serif;color:#362a23;gap:4px}
+.inviting .perks .perk:is(:nth-child(3),:nth-child(6)) i{transform:scale(1.09)}
+#phone.inviting .welcome~.card .goods{margin-top:12px;gap:14px}
+.scalePic{padding:0;flex:none}
+#phone .scalePic img{width:88px;height:88px;border-radius:12px}
+#phone.inviting .goods:has(.scalePic) h3{font-size:16px;font-weight:600;color:#241e1a;line-height:24px}
+#phone.inviting .goods:has(.scalePic) small,#phone.inviting .welcome~.card p{font-size:13px;line-height:20px;color:#80756c}
+#phone.inviting .goods:has(.scalePic) strong{color:#30221b;font-size:22px;font-weight:600;line-height:26px;margin-top:8px}
+.scalePic+div strong span{font-size:15px;margin-right:1px}
+#phone.inviting .welcome~.card p{margin-top:11px}
+#phone.inviting #screen:has(.welcome){padding-bottom:3px}#phone.inviting #screen:has(.welcome)::after{margin:8px auto 0}#phone.inviting .welcome~.card{padding-block:12px}
+#phone.inviting .welcome~.card .goods{margin-top:10px;gap:12px;align-items:center}
+#phone .scalePic img{width:74px;height:74px;border-radius:11px}
+#phone.inviting .goods:has(.scalePic) strong{margin-top:4px;font-size:20px;line-height:24px}
+#phone.inviting .scalePic+div strong .joinLabel{font-size:12px;font-weight:400;color:#75695e;margin-right:5px}
+#phone.inviting .welcome~.card p{margin-top:10px;font-size:12px;line-height:18px}
+#phone.inviting #screen:has(.welcome)::after{margin:19px auto 8px}
+#phone.inviting #screen:has(.welcome){display:flex;flex-direction:column;padding-bottom:12px}
+#screen:has(.welcome)>*{flex:none}
+#phone.inviting .welcome~.card.purchase{padding:14px 16px 15px;margin:0}
+#phone.inviting .purchase .goods{margin:12px 0 14px;gap:14px}
+#phone .purchase .scalePic img{width:68px;height:68px;border-radius:12px}
+#phone.inviting .purchase .goods h3{font-size:16px;font-weight:600;line-height:24px;color:#30251e}
+#phone.inviting .purchase .goods small{display:block;margin-top:4px;color:#776e65;font-size:13px}
+.joinTotal{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid #eeeae5}
+.joinTotal strong{display:block;font:600 24px/27px "PingFang SC",sans-serif;color:#30221b}
+.joinTotal strong small{font-size:15px;margin-right:2px}
+.joinTotal span{display:block;font-size:12px;line-height:18px;color:#766b62}
+#phone.inviting .purchase .act.joinPay:not(.pale){width:43%;height:42px;font-size:15px;padding:0;font-weight:600}
+#phone.inviting #screen:has(.welcome)::after{margin:auto;box-sizing:content-box;padding:12px 0;background-size:100px auto}
+.arrival{position:relative;text-align:center;background:white url("03_彩虹光晕.svg") center 4px/245px auto no-repeat;border-radius:17px;padding:20px 8px 14px;margin:10px 0}
+.arrival .joinSeal{width:83px;height:83px;margin:0 auto 14px;box-shadow:0 0 0 2px white,0 0 0 3px #dbb768,0 6px 16px #a4873720}
+.arrival .souvenir{position:absolute;right:4px;top:4px;width:44px;height:44px;color:#786951}
+#phone .arrival h2{font-size:18px;line-height:26px;color:#30251e;margin:0}
+.arrival .memberNo{font-size:13px;letter-spacing:1px;color:#896637;margin:6px 0 2px}
+.arrival small{color:#8a775e;font-size:12px}
+#phone .arrival p{font:15px/22px "Kaiti SC","STKaiti",serif;color:#40503c;margin:12px 0}
+.sponsor{display:flex;align-items:center;justify-content:center;gap:5px;color:#786d63;font-size:12px}
+.sponsor img{width:21px;height:21px;border-radius:50%}
+#phone.inviting .arrival~.card{padding:12px 16px;margin:10px 0}
+#phone.inviting .arrival~.card .perks{row-gap:6px;padding-top:6px}
+#phone.inviting .arrival~.card .perks .perk{gap:0;font-size:12px}
+#phone.inviting .arrival~.card .perks i{zoom:.83}
+.receipt .between button{font-size:13px;color:#77685c}
+#phone .receipt .scalePic{display:flex;align-items:center;text-align:left;gap:10px;width:100%;height:auto;margin-top:9px;color:#30251e;font-size:14px;font-weight:600}
+#phone .receipt .scalePic img{width:56px;height:56px;border-radius:10px}
+.receipt .scalePic small{display:block;color:#796d61;font-size:12px;margin-top:4px;font-weight:400}
+.receipt .scalePic b{margin-left:auto;font-size:17px}
+#phone .certView{position:absolute;inset:0;z-index:9999;background:#171410ab;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:34px 0 20px;box-sizing:border-box}
+.certView canvas{width:90%;height:auto;object-fit:contain;min-height:0;aspect-ratio:3/4;border-radius:4px}
+.certActions{display:flex;width:90%;gap:10px;flex:none;justify-content:center}
+.certView button{font-size:14px;color:white;cursor:pointer;border:none;background:transparent;padding:0}
+.certActions button{flex:1;height:42px;border-radius:25px;border:1px solid #fffd;font-weight:600}
+.certActions button:first-child{background:#31221b;color:#cbf154;border:none}
+.certView small{font-size:11px;color:#fff}
+.certView button.certClose{border:1px solid #fffc;border-radius:50%;height:30px;width:30px;font:21px/28px sans-serif;margin-top:7px;flex:none;position:relative}
+#phone .profile .badge[role=button],#mineDetail button.memberNo{cursor:pointer}
+#mineDetail button.memberNo{display:block;margin:auto;color:#79694f;font-size:12px;padding:5px 0}
+#phone .joinedShop{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5}
+.certView small:empty{display:none}
+
+.certView .certClose:after{content:"";position:absolute;inset:-7px}
+#phone .joinAddress{display:flex;align-items:center;justify-content:space-between;width:100%;background:#fff;text-align:left;color:#30251e;font-size:16px;gap:12px;overflow-wrap:anywhere}
+.joinAddress i{font:22px/1 sans-serif;color:#978a80}
+.joinAddress small,.joinLine small,.joinSponsor small{display:block;color:#766b62;font:13px/20px "PingFang SC",sans-serif;margin-top:5px}
+#phone .joinBill{padding-bottom:9px}
+#phone .joinBill h3{display:flex;align-items:center;gap:6px;font-size:15px}
+.joinLine{display:flex;align-items:center;gap:12px;margin:15px 0 6px;padding-bottom:16px;border-bottom:1px solid #eeeae6;font-size:15px}
+.joinLine img{width:78px;height:78px;object-fit:cover;border-radius:11px}
+.joinLine>div{flex:1}
+.joinLine .between{margin-top:7px;font-size:17px}
+.joinLine span{font-size:13px;color:#766b62}
+.joinBill>.between,.joinSponsor .between{font-size:14px;font-weight:400;color:#382c24;min-height:37px}
+.joinBill input{flex:1;min-width:0;text-align:right;font:inherit;color:inherit;border:none;background:transparent;padding:10px 0;margin-left:14px}
+.joinBill input::placeholder{color:#91857c}
+.joinSponsor .between{min-height:24px}
+.joinSponsor span{display:flex;align-items:center;gap:7px}
+.joinSponsor img{width:24px;height:24px;object-fit:cover;object-position:top;border-radius:50%}
+.joinSponsor small{font-size:12px;margin-top:8px}
+.joinCheckout{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.joinCheckout strong{font-size:22px;margin-left:4px}
+#phone.inviting .joinCheckout .act:not(.pale){width:46%;color:#c4ef52;font-size:16px}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 80">
+<defs>
+<linearGradient id="metal" x2=".5" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#f3e7d6"/><stop offset="1" stop-color="#d1b994"/></linearGradient>
+<linearGradient id="ring"><stop stop-color="#c99955"/><stop offset=".28" stop-color="white"/><stop offset=".65" stop-color="#b88849"/><stop offset=".93" stop-color="#fffaf0"/><stop offset="1" stop-color="#ba945b"/></linearGradient>
+<linearGradient id="sun" x2=".6" y2="1"><stop stop-color="#ffe58a"/><stop offset=".48" stop-color="#ffc12e"/><stop offset="1" stop-color="#ef9f14"/></linearGradient>
+<path id="wing" d="M31 13Q47 -1 57 11L77 36Q62 50 53 39Z"/>
+<filter id="lift" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="1.4" stdDeviation="1" flood-color="#553006" flood-opacity=".4"/></filter>
+</defs>
+<g filter="url(#lift)" stroke-linejoin="round">
+<ellipse cx="55" cy="43" rx="51" ry="14" transform="rotate(18 55 43)" stroke="url(#ring)" stroke-width="2" fill="none"/>
+<path d="M18 65L64 17Q76 6 89 18L99 28L65 62Q54 73 38 59L30 68Q24 73 18 65Z" fill="url(#metal)" stroke="white"/>
+<circle cx="85" cy="25" r="3.2" fill="#baa17f"/><circle cx="85" cy="24" r="3" fill="white"/>
+<g filter="url(#lift)" stroke-width=".7">
+<use href="#wing" transform="translate(-9 12)" fill="#a9d45f" stroke="#e9fcbd"/>
+<use href="#wing" transform="translate(-4.5 6)" fill="#74bfdd" stroke="#cff4ff" filter="url(#lift)"/>
+<use href="#wing" fill="url(#sun)" stroke="#fff2b9" filter="url(#lift)"/>
+</g>
+<path d="M4 0" fill="none"/><path d="M-51 0A51 14 0 0 0 51 0" transform="translate(55 43) rotate(18)" stroke="url(#ring)" stroke-width="2" fill="none"/>
+</g></svg>

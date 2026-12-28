@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>彩虹星球 · 购物清单</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5f2;color:#302219;margin:0;padding:20px 12px;font:14px/1.55 -apple-system,"PingFang SC",sans-serif}main{max-width:440px;margin:auto;background:white;border-radius:20px;overflow:hidden}header{padding:24px;background:linear-gradient(112deg,#f6ead6,#eef0da)}header img{width:30px;height:30px;vertical-align:middle;margin-right:8px}h1{margin:17px 0 0;font-size:24px}section{display:flex;gap:12px;align-items:center;margin:0 20px;padding:18px 0;border-bottom:1px solid #efebe7}section img{width:78px;height:78px;border-radius:10px;object-fit:cover}b,small{display:block}small{color:#756a61;margin:4px 0}footer{padding:20px}a{color:#302219;text-underline-offset:4px}p{text-align:center;color:#74695f;font-size:12px}
+</style>
+<main><header><img src="assets/logo-bird.png" alt="">彩虹星球合作社<h1>好友的购物清单</h1></header><div id="items"></div><footer><b id="sum"></b><small>晒单价格仅供参考，以商品页为准。</small><a href="index.html?p=s-market#s-market">去彩虹市集看看 ›</a></footer></main><img width="148" style="display:block;margin:16px auto 4px;opacity:.72" src="../08_把自己重新养一遍.png" alt="把自己重新养一遍"><p>购物清单预览</p>
+<script>
+const list=document.getElementById('items')
+try{
+ const lines=JSON.parse(decodeURIComponent(location.hash.slice(1)))
+ let total=0
+ if(!Array.isArray(lines)||!lines.length||lines.length>100)throw Error()
+ for(const [key,name,sku,qty,cents] of lines){
+  if(!/^[a-z0-9-]+$/i.test(key)||!Number.isSafeInteger(qty)||qty<1||!Number.isSafeInteger(cents)||cents<0)throw Error()
+  const line=document.createElement('section'),pic=new Image(),info=document.createElement('div')
+  pic.src=['egg','oat','spinach','milk','meal','snack','breakfast'].includes(key)?'assets/prod-'+key+'.jpg':'assets/product-main/'+key+'.webp'
+  pic.onerror=()=>{pic.onerror=null;pic.src='assets/logo-bird.png'}
+  const title=document.createElement('b'),unit=document.createElement('small')
+  title.textContent=name;unit.textContent=sku+'　× '+qty
+  info.append(title,unit,'¥'+(cents*qty/100).toFixed(2));line.append(pic,info);list.append(line);total+=qty*cents
+ }
+ document.getElementById('sum').textContent='清单合计　¥'+(total/100).toFixed(2)
+}catch{list.textContent='清单链接不完整，请重新分享'}
+</script></html>

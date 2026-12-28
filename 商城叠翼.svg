@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 122" preserveAspectRatio="none">
+<defs>
+<linearGradient id="field" x2=".35" y2="1"><stop stop-color="#fbfcdf"/><stop offset=".64" stop-color="#f0f6c9"/><stop offset="1" stop-color="#d9eca0"/></linearGradient>
+<linearGradient id="gold" x2="1" y2=".25"><stop stop-color="#ffe89a"/><stop offset="1" stop-color="#ffbe42"/></linearGradient>
+<linearGradient id="blue" x2=".3" y2="1"><stop stop-color="#abe6ed"/><stop offset="1" stop-color="#6cc8d1"/></linearGradient>
+</defs>
+<path fill="url(#field)" d="M0 0H350V122H0Z"/>
+<path fill="#afca56" opacity=".13" d="M0 71Q64 43 158 61T350 48V122H0Z"/>
+<path fill="#a0c34b" opacity=".16" d="M0 104Q85 64 175 80T350 57V122H0Z"/>
+<path fill="#90bf42" opacity=".23" d="M60 122Q230 104 350 60V122Z"/>
+<path fill="url(#gold)" opacity=".74" d="M207 35C267 -13 301 -1 350 70V96C302 97 260 65 207 35Z"/>
+<path fill="#a5da46" opacity=".69" d="M183 93C235 38 271 85 350 99V122H308C259 115 230 84 183 93Z"/>
+<path fill="url(#blue)" opacity=".67" d="M187 64C241 8 277 66 350 99C304 135 229 71 187 64Z"/>
+<g stroke="white" stroke-width=".65" opacity=".43" fill="none">
+<path d="M0 120Q218 70 350 39M38 124Q218 80 350 49M96 126Q222 94 350 60M145 125Q239 103 350 72M195 126Q264 111 350 86M251 125L350 102"/>
+</g></svg>

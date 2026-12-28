@@ -1,0 +1,51 @@
+#s-profile{background:#f6f6f4;color:#30251e}
+#s-profile .nav-bar,#s-profile .status-bar{background:white}
+#s-profile .scroll{padding:12px 14px 32px}
+#s-profile .hf{background:white;border-radius:17px;padding:0 16px;margin-bottom:11px}
+#s-profile .hfOwner{display:flex;align-items:center;gap:13px;padding:20px 0 17px;border-bottom:1px solid #f2efeb}
+#s-profile .hfOwner img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:center top;background:#f6f6ee}
+#s-profile .hfOwner b{font-size:20px;overflow-wrap:anywhere}
+#s-profile .hfOwner small{display:block;color:#796e63;font-size:13px;margin-top:5px}
+#s-profile .hfStats{display:flex;text-align:center;padding:20px 0}
+#s-profile .hfStats div{flex:1;font-size:12px;color:#766c61}
+#s-profile .hfStats div+div{border-left:1px solid #eeeae6}
+#s-profile .hfStats strong{display:block;font-size:24px;line-height:30px;color:#30251e;margin-bottom:5px}
+#s-profile .hfRow,#s-profile .hfField{width:100%;display:flex;align-items:center;min-height:56px;gap:10px;font-size:15px;font-weight:500;color:inherit;background:none;border:0;padding:0}
+#s-profile .hfRow+.hfRow,#s-profile .hfField+.hfField{border-top:1px solid #f2efeb}
+#s-profile .hfRow span{margin-left:auto;font-size:13px;font-weight:400;color:#82766c;white-space:nowrap;max-width:52%;overflow:hidden;text-overflow:ellipsis}
+#s-profile .hfRow:after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid #968d82;border-width:1.5px 1.5px 0 0}
+#s-profile .hfField :is(input,select){flex:1;min-width:0;text-align:right;text-align-last:right;background:none;color:#605449;border:0;font-size:14px;padding:10px 0}
+#s-profile .hfField small{color:#80766d;font-size:12px}
+#s-profile .hfTags{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0}
+#s-profile .hfTags button{padding:10px 14px;border-radius:22px;background:#f6f5f2;color:#46392e;font-size:14px;border:1px solid transparent}
+#s-profile .hfTags [aria-pressed=true]{background:#eff5df;border-color:#abc66d;color:#394720}
+#s-profile .hfSave{background:#33241c;color:white;width:100%;border-radius:28px;height:48px;font-size:16px;font-weight:600;margin-top:12px}
+#s-profile .hfHint{font-size:13px;color:#76695d;margin:14px 6px;line-height:1.6}
+#s-profile .hmSwitch:after{display:none}
+#s-profile .hmSwitch i{margin-left:auto;background:#dddcd7;width:43px;height:25px;border-radius:20px;padding:3px;box-sizing:border-box}
+#s-profile .hmSwitch i:before{content:'';display:block;width:19px;height:19px;background:white;box-shadow:0 1px 3px #36281725;border-radius:50%}
+#s-profile .hmSwitch[aria-checked=true] i{background:#87a943}
+#s-profile .hmSwitch[aria-checked=true] i:before{transform:translateX(18px)}
+.hmMask{position:absolute;inset:0;z-index:1900;display:flex;align-items:end;background:#231b1755}
+.hmMask section{width:100%;padding:24px 22px 32px;background:#fff;border-radius:22px 22px 0 0;color:#30251e}
+.hmMask b{font-size:17px}
+.hmMask p{margin:12px 0 18px;font-size:14px;line-height:1.65;color:#675c53}
+.hmMask button{width:100%;height:44px;color:#786a5d;font-size:15px}
+.hmMask button:first-of-type{background:#33241c;color:white;border-radius:24px}
+#s-profile .hmEntry{padding:15px 16px;font-size:14px}
+.hmEntry small{color:#80746a}
+.hmEntry div{display:flex;justify-content:space-between;gap:14px;margin:12px 0}
+.hmEntry b{flex:none;font-weight:500}
+.hmEntry span{text-align:right;overflow-wrap:anywhere}
+.hmEntry button,.hmNote button{font-size:13px;font-weight:600;color:#52692c;padding:7px 0}
+.hmNote{border-top:1px solid #392a1815;margin-top:12px;padding-top:8px;font-size:13px;color:#6c6155;overflow-wrap:anywhere}
+.hmNote:empty{display:none}
+.hmNote div{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.hmNote button:disabled{color:#857c73}
+#s-profile .hmEntry .hmField{display:flex;align-items:center;gap:10px;width:100%;color:inherit;font-weight:400;font-size:14px;margin-top:4px}
+.hmField span{margin-left:auto}
+.hmField i{color:#897c6e;font-style:normal}
+
+#s-profile .familyLink,#s-task-center .calendarLink{margin-left:auto;flex:none;font-size:13px;color:#776557;font-weight:400;min-height:42px}
+#s-task-center .grpE-h{display:flex;align-items:center}
+#s-ai-chat .bindGuide{font-size:13px;color:#665849;padding:10px 0 0}

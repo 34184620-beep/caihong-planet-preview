@@ -1,0 +1,93 @@
+/* 屏幕颜色按用途命名。PANTONE 2296 C 只用于专色核对。 */
+:root{--ui-ink:#1a1a1a;--ui-note:#666;--ui-line:#eee;--ui-border:#d8d8d8;--ui-soft:#f6f6f6;--ui-frame:#a9d45f;--ui-lime:#c6f34b;--ui-coffee:#2b1d17;--ui-pitch:#ab5200;--ui-type:"PingFang SC",system-ui,"Microsoft YaHei",sans-serif;--font:var(--ui-type);--c-text:var(--ui-ink)}
+body,button,input,select,textarea,#phone:has(.profile),#mineDetail{font-family:var(--ui-type)}
+body,.nav-bar .title,.profileRow b,.card h3,#phone:has(.profile),#mineDetail,.grid button,.grid i.ico,.book .entry,.book,.profile h2{color:var(--ui-ink)}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+input::placeholder{color:#666}
+#v3-tabbar,.dock{border-top-color:var(--ui-line)}
+#v3-tabbar .tb,.dock span{color:var(--ui-note)}
+#v3-tabbar .tb svg,.dock span svg{stroke:currentColor}
+#v3-tabbar .tb.ai-center .ai-orb{width:36px;height:36px;top:0}
+#v3-tabbar .tb.ai-center span{margin-top:36px}
+#foot:has(.dock){padding-top:0;box-shadow:none}
+#foot .dock{padding-top:3px}
+#foot .dock img{width:36px;height:36px;margin:0 auto}
+#foot .dock span:last-child,#foot .dock span:nth-child(3){color:var(--ui-ink)}
+.v3-king5 .kic svg{width:26px;height:26px;stroke-width:2}
+#s-home .profileRow{gap:7px}
+#s-home .profileRow em{padding:0 8px;border-radius:10px;font:600 12px/20px var(--ui-type)}
+body:not([data-tone="1"]) #s-home .profileRow em{background:#DDEEBF;color:var(--ui-ink)}
+#v3-grp-tabs button{color:var(--ui-note)}
+#v3-grp-tabs button.on{font-weight:600;color:var(--ui-ink)}
+#s-market .v3-mk-ipt,.ordSearch label{background:var(--ui-soft);border-radius:20px;height:40px}
+#s-market .v3-mk-ipt input,.ordSearch input,.search input{font:400 14px/21px var(--ui-type);color:var(--ui-ink)}
+.search:has(input[type=search]){border-color:var(--ui-border);height:40px;color:var(--ui-note)}
+.v3-pcard,.product{border:1px solid var(--ui-line);border-radius:12px;box-shadow:none}
+.v3-pcard .bd .nm,.product .left .pname{font:600 15px/22px var(--ui-type);color:var(--ui-ink)}
+.v3-pcard .bd .sub{font:500 13px/19px var(--ui-type);color:var(--ui-pitch)}
+.v3-pcard .ft{flex-wrap:wrap}
+.v3-pcard .ft>:last-child:not(:first-child){margin-left:auto}
+.v3-pcard .bd .v3-dp{--amount-size:22px}
+.v3-pcard .bd .price-label,.v3-pcard .bd .compare{font-size:12px}
+.v3-dp .pay,.v3-pd-info .v3-pd-title,.dealName,.v3-pd-store strong,#v3-sku,.v3-pd-tools .v3-cart-btn,#s-cart .pr,#s-cart .v3-cart-item,.pd-report summary{color:var(--ui-ink)}
+.v3-dp .pay .amount{font-family:Arial,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.v3-dp .amount small{font-size:.65em}
+body .v3-dp .compare,body .v3-dp .compare b,#s-cart .v3-cart-spec,#v3-sku .quantity small,.product .left>small,.book .entry small{color:var(--ui-note)}
+#v3-pd-bar-std :is(.b1,.b2),#v3-sku footer .submit-sku,#v3-cart-pay{height:46px;font:600 16px/1.3 var(--ui-type);border-radius:24px}
+#v3-pd-bar-std .ic{font-size:12px;color:var(--ui-ink)}
+#v3-sku .choices button{min-height:40px}
+#v3-sku .choices button:not([aria-pressed=true]):not(:disabled){background:white;border:1px solid var(--ui-border);color:var(--ui-ink)}
+#v3-sku .choices button[aria-pressed=true]{background:var(--ui-lime);color:var(--ui-ink)}
+#v3-sku button:disabled{color:#888;background:var(--ui-soft);opacity:1}
+#s-order-list,#s-order-detail{background:var(--ui-soft);color:var(--ui-ink)}
+.oc .ocProduct strong{line-height:22px}
+.ocProduct em,.ocTotal,.ocRow{font-variant-numeric:tabular-nums}
+.ocActions,.ocBar{flex-wrap:wrap}
+.oc .ocActions button:not(.accent),.ocBar button:not(.accent){border-color:var(--ui-border)}
+.oc small,.ocProduct small,.ocNote{font-size:13px}
+@media(max-width:359px){
+ .v3-pcard .bd .v3-dp{--amount-size:18px}
+ .v3-pcard .bd .sub{font-size:12px}
+ #v3-pd-bar-std{gap:4px;padding-inline:8px}
+ #v3-pd-bar-std :is(.b1,.b2),#v3-cart-pay{font-size:14px}
+ .ocActions button,.ocBar button{padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce){.v3-bubble,.v3-mascot-say,#v3-tabbar .ai-orb{animation:none!important;transition:none!important}}
+/* 商品列表更紧凑，保持轮播比例和分类图尺寸 */
+#s-market .v3-mk-top{padding-bottom:4px}
+#s-market .v3-mk-right{padding:6px 14px 24px;overflow-anchor:none;scroll-padding-top:96px}
+#v3-market-banners{margin-bottom:3px}
+#s-market .v3-market-shortcuts{position:sticky;top:-6px;z-index:5;background:white;margin:0 -14px;padding:8px 14px 14px}
+#s-market .v3-market-shortcuts button{font-size:12px;color:var(--ui-ink)}
+#s-market .v3-market-shortcuts.is-pinned{box-shadow:0 1px var(--ui-line)}
+#v3-mk-grid{gap:12px 10px}
+#v3-mk-grid .bd{padding:8px;container-type:inline-size}
+#v3-mk-grid .nm{height:42px;font:600 15px/21px var(--ui-type)}
+#v3-mk-grid .sub{font-size:12px;line-height:18px;height:18px;margin-top:3px}
+#v3-mk-grid .ft{padding-top:9px;flex-wrap:nowrap;align-items:flex-start}
+#v3-mk-grid .add{flex:none;width:26px;height:26px;line-height:26px}
+#v3-mk-grid .v3-dp{flex-direction:column;align-items:flex-start;gap:2px;--amount-size:21px}
+#v3-mk-grid .pay{height:26px;gap:4px}
+#v3-mk-grid .price-label{padding-inline:4px;font-size:11px}
+@container (max-width:142px){
+ #v3-mk-grid .v3-dp{--amount-size:18px}
+ #v3-mk-grid .price-label{padding-inline:2px;font-size:10px}
+ #v3-mk-grid .nm{font-size:14px}
+}
+#s-cart .cartGroup,.v3-cart-item .m,.ocTotal,.ocHead,.ocTitle,#cartSum,.nav-bar .title{color:var(--ui-ink)}
+#s-cart .v3-cart-spec,.oc small,.ocProduct small,.ocNote{color:var(--ui-note)}
+#s-product-detail .v3-pd-tools.compact{display:flex;gap:6px}
+#s-product-detail .v3-pd-tools.compact .v3-cart-btn{flex:none}
+@media(max-width:359px){
+ #v3-mk-grid .bd .nm{font-size:14px;line-height:20px}
+ #v3-mk-grid .price-label{font-size:11px}
+ #s-market .v3-mk-right{padding-inline:9px}
+}
+
+/* 统一页尾，保留个人主页可单独选中的原始落款 */
+:where(#phone #screen,#mineDetail:not(:has(.signature)),main>article:not(#brief),.screen .scroll,.v3-mk-right,.v3-category-results,.grpD1-panel,#cartReview main)::after{
+ content:"";display:block;clear:both;flex:none;grid-column:1/-1;
+ width:min(148px,60%);height:48px;margin:16px auto 4px;
+ background:url("08_把自己重新养一遍.png") center/contain no-repeat;
+ opacity:.72;pointer-events:none
+}

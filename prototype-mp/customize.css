@@ -1,0 +1,31 @@
+#rc-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rc-card{flex:0 0 100%;scroll-snap-align:start;isolation:isolate;position:relative;border-radius:16px;overflow:hidden;background:#faf3e4;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.rc-card:nth-child(2){background:#f6f0e9}
+.rc-card:last-child{background:#f1f6e8}
+.rc-card img{position:absolute;right:0;top:0;width:45%;height:100%;object-fit:cover;object-position:72% center;mask-image:linear-gradient(90deg,transparent,#000 44%);z-index:-1}
+.rc-card:last-child img{object-position:center;height:122%;top:-7%}
+.rc-card b{font-size:19px;color:#31261d}
+.rc-card p{font-size:14px;margin:0}
+.rc-card small{color:#53702d;font-weight:600}
+.rc-card button,.rc-main{background:#385c29;color:white;border-radius:24px;padding:9px 18px;font-size:14px;font-weight:600;margin-top:5px}
+#rc-dots{display:flex;justify-content:center}
+#rc-dots button{padding:11px 4px}
+#rc-dots button:before{display:block;content:"";background:#cccac2;width:6px;height:6px;border-radius:6px}
+#rc-dots [aria-current=true]:before{width:18px;background:#527833}
+#rc-new{display:flex;align-items:center;justify-content:space-between;background:#f2f6eb;color:#415c32;width:100%;padding:9px 15px;border-radius:11px;font-size:14px;margin-bottom:20px}
+#rc-new span{font-size:21px}
+.scroll.rc-body{padding:16px;background:#fff;color:#302820;font-size:15px;line-height:1.6}
+.rc-body h2{font-size:22px;margin:8px 0}
+.rc-body p{margin:10px 0;color:#665f56;font-size:14px}
+.rc-body small{color:#667657}
+.rc-body .rc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;color:inherit;font-size:15px;padding:14px 0;border-bottom:1px solid #eeeae4;overflow-wrap:anywhere}
+.rc-body .rc-row img{width:70px;height:70px;border-radius:12px;object-fit:cover}
+.rc-row strong{flex:1}
+.rc-body .rc-main,.rc-body .rc-alt{display:block;width:100%;padding:13px;margin:16px 0 0;font-size:16px}
+.rc-body .rc-alt{color:#536d39;font-size:14px;margin-top:0}
+.rc-body progress{accent-color:#628537;width:100%;height:12px}
+.rc-body .rc-choice{border:1px solid #e2e4da;padding:15px;border-radius:12px;margin:12px 0;width:100%;font-size:16px;color:#31261d}
+.rc-body [aria-pressed=true]{background:#eef6e4;border-color:#678a3d;color:#365d24}
+.rc-body details{margin:22px 0;padding:12px;background:#f6f6f3;border-radius:12px;font-size:13px}
+.rc-body summary{cursor:pointer}
+.rc-body details button{padding:10px;color:#435e34;text-decoration:underline}

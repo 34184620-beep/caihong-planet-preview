@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彩虹星球小程序 · 交互原型与设计规范（初稿）</title>
+<style>
+:root{
+  --ink:#2B1D17;--sub:#6B6058;--line:#E3E5E3;--bg:#F4F5F4;
+  --card:#FFFFFF;--accent:#3d6b15;--accent-bg:#F3FADF;
+  --phone-w:375px;--phone-h:812px;
+  --font:-apple-system,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.topbar{flex:none;height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:14px}
+.topbar .rainbow{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#e74c3c,#e67e22,#f1c40f,#2ecc71,#3498db,#9b59b6)}
+.topbar h1{font-size:17px;font-weight:800;letter-spacing:.3px}
+.main{flex:1;display:flex;overflow:hidden}
+.sidebar{width:308px;flex:none;border-right:1px solid var(--line);background:#fff;overflow-y:auto;padding:0 0 32px}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.grp-head{padding:14px 20px 6px;font-size:11px;font-weight:700;letter-spacing:1px;color:#6E5F54;display:flex;align-items:center;gap:8px}
+.grp-head .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.page-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;font-size:13.5px;color:var(--ink);transition:background .12s;position:relative}
+.page-item.child{padding-left:42px;font-size:13px}.page-item.child .num{background:transparent;color:var(--sub)}
+.page-item[hidden]{display:none}
+.page-toggle{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--sub);cursor:pointer;font:inherit}
+.page-toggle:hover,.page-toggle:focus-visible{background:var(--accent-bg);color:var(--accent)}
+.page-toggle[aria-expanded=false] span{transform:rotate(-90deg)}
+.page-item:hover{background:var(--accent-bg)}
+.page-item.on{background:var(--accent-bg);font-weight:600}
+.page-item.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:0 2px 2px 0}
+.page-item .num{width:22px;height:22px;border-radius:6px;background:#ECEEEC;color:var(--sub);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.page-item.on .num{background:var(--accent);color:#fff}
+.page-item .name{flex:1;line-height:1.4}
+.page-item .newtag{font-size:10px;padding:1px 5px;border-radius:4px;background:#1A1A1A;color:#C6F34B;font-weight:700;flex:none}
+.content{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.info-bar{flex:none;height:52px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;padding:0 28px;gap:14px}
+.info-bar .pg-name{font-size:15.5px;font-weight:700}
+.info-bar .pg-id{font-size:12px;color:var(--sub);font-family:monospace}
+.info-bar .pg-grp{font-size:12px;padding:4px 10px;border-radius:6px;background:var(--accent-bg);color:var(--accent);font-weight:600}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:48px;overflow:hidden;padding:24px}
+.phone-box{flex:none;position:relative}
+.phone-wrap{position:absolute;left:0;top:0;transform-origin:0 0}
+.phone-shell{width:calc(var(--phone-w) + 20px);height:calc(var(--phone-h) + 20px);background:#111;border-radius:50px;padding:10px;box-shadow:0 32px 80px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.06) inset}
+.phone-iframe{width:var(--phone-w);height:var(--phone-h);border:none;border-radius:40px;display:block;background:#F5F5F5}
+.home-bar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#222;pointer-events:none}
+/* 分享版：手机保留页面切换与交互原型 */
+.mobile-pages{display:none}
+@media(max-width:760px){
+ .topbar{height:48px;padding:0 12px;gap:8px}.topbar h1{font-size:13px}.topbar .rainbow{width:22px;height:22px;flex:none}
+ .sidebar{display:none}.info-bar{height:48px;padding:0 10px;gap:6px}.info-bar .pg-name,.info-bar .pg-id,.info-bar .pg-grp{display:none}
+ .mobile-pages{display:block;width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;background:white;padding:6px;color:var(--ink)}
+ .stage{padding:8px;gap:0}.content{min-width:0}.phone-shell{box-shadow:none}
+}
+
+.review{display:none;flex:1;min-width:0;max-width:540px;max-height:100%;overflow:auto;background:white;border:1px solid var(--line);border-radius:18px;padding:22px;color:#23392f;font-size:14px;line-height:1.65}
+.review-back{font:inherit;color:#217151;background:none;border:0;cursor:pointer;margin-bottom:10px;padding:0}
+.review.show{display:block}.review h2{font-size:22px;margin:0 0 10px}.review h3{font-size:15px;margin:16px 0 4px}.review p{margin:0 0 7px}.review .rule{padding:10px 13px;background:#edf6f0;border-radius:9px}.review a{color:#217151}
+@media(max-width:760px){.stage.with-review{flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:auto;gap:14px}.stage.with-review .review{order:-1;flex:none;padding:15px;max-width:none;max-height:none}.stage.with-review .phone-box{align-self:center}}
+
+.cloud-reference{display:none;min-width:0;max-width:560px;max-height:100%;flex:1.25;overflow:auto;background:white;border:1px solid var(--line);border-radius:18px;padding:20px;color:#23392f}
+.cloud-reference.show{display:block}.cloud-reference h2{font-size:19px;margin:0 0 12px}
+.cloud-figure-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cloud-figure-nav button{border:1px solid #bcd4c6;border-radius:8px;background:#fff;color:#245642;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}
+.cloud-figure-nav button[aria-pressed=true]{background:#e5f1e8;font-weight:700}
+.cloud-reference figure{margin:0}.cloud-reference img{display:block;width:100%;max-height:430px;object-fit:contain;background:#f5f7f5;border-radius:9px}
+.cloud-reference figcaption{margin:10px 0;font-size:13px;line-height:1.55}
+.stage.show-cloud-reference .phone-box{display:none}
+@media(max-width:760px){.cloud-reference.show{flex:none;max-height:none;max-width:none}}
+#token-frame,#provider-frame{width:100%;height:100%;flex:1;min-width:0;border:0}.stage.provider-mode{padding:0}.stage.provider-mode .phone-box{display:none}#token-frame[hidden],#provider-frame[hidden]{display:none}
+
+.side-fold{margin-left:auto;font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.side-fold:hover{background:var(--accent-bg)}
+body.side-collapsed .sidebar{display:none}
+@media(max-width:760px){.side-fold{display:none}}
+ .mineSwitch{display:flex;background:#f2f4f1;border-radius:13px;padding:5px;gap:5px;margin:14px 0}
+.mineSwitch button{flex:1;border:0;font:inherit;font-weight:700;color:#54615a;padding:10px 0;background:transparent;cursor:pointer;border-radius:10px}
+.mineSwitch [aria-pressed=true]{background:#355c20;color:white;box-shadow:0 3px 7px #16331920}
+.mineSwitch [data-view=user][aria-pressed=true]{background:#126b69}
+.mineIntro{padding:13px 15px;border-radius:12px;background:#f3f8e8;color:#365621}
+[data-preview=user] .mineIntro{background:#e8f6f4;color:#165e5d}
+.mineCompare{display:grid;grid-template-columns:1fr 19% 19%;margin:14px 0;font-size:13px}
+.mineCompare>*{padding:9px 4px;border-bottom:1px solid #edf0eb;display:grid;align-items:center}
+.mineCompare>:not(:nth-child(3n+1)){text-align:center}
+[data-preview=user] .mineCompare>:nth-child(3n+2){background:#eef9f8;color:#186661;font-weight:700}
+[data-preview=member] .mineCompare>:nth-child(3n){background:#f5f9ec;color:#456521;font-weight:700}
+.mineScope{padding:12px 15px;background:#f6f8f2;border-radius:12px;font-size:13px;margin-bottom:8px}.mineScope strong{color:#456521}.mineScope p{margin:5px 0 0}.mineScope+small{color:#68746c}
+#tech-review.corePage{max-width:1060px;width:100%;padding:clamp(14px,2vw,28px);margin:auto;color:#20382c}
+.corePage .cases{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.corePage .cases strong{flex-basis:100%;display:flex;align-items:center;color:#55705c;font-size:13px;margin-right:4px}
+.corePage .cases strong:nth-of-type(2){flex-basis:100%;margin-top:4px}
+.cases button{font:inherit;font-size:13px;cursor:pointer;border:1px solid #dae4db;color:#43574b;background:white;padding:6px 12px;border-radius:20px}
+.cases button:hover{background:#edf5e9}
+.cases button[aria-pressed=true]{background:#305b2a;color:white;border-color:#305b2a}
+.corePage .caseTop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;background:linear-gradient(112deg,#163f32,#3c682f);padding:13px 18px;color:white;border-radius:14px 14px 0 0}
+.caseTop span{color:#e0f8b6;font-size:13px}
+.caseMap{border:1px solid #dce6dd;border-top:none;border-radius:0 0 14px 14px;overflow:hidden}
+.caseLine{display:grid;grid-template-columns:1.22fr repeat(3,1fr);text-align:center;align-items:stretch}
+.caseLine>*{display:flex;align-items:center;justify-content:center;padding:6px 4px;min-width:0}
+.caseLine+.caseLine{border-top:1px solid #edf0ec}
+.caseLine>div:first-child{justify-content:flex-start;padding-left:17px;gap:9px;text-align:left;position:relative}
+.caseLine>b{flex-direction:column}.caseLine small{display:block;font-size:12px;color:#697970;font-weight:400}
+.caseLine i{display:grid;place-items:center;background:#eef3e8;color:#385d2a;width:26px;height:26px;flex:none;font:600 12px system-ui;border-radius:50%}
+.caseLine:not(:last-child) i:after{content:'';position:absolute;top:calc(50% + 14px);height:calc(100% - 28px);width:1px;background:#c8d9c8}
+.caseHead{background:#f6f8f5;font-size:13px}
+.caseLine .slot{color:#65756c;font-size:12px}
+.slot em{border-radius:8px;padding:5px 12px;font-style:normal;font-weight:650}
+.slot .hit0{color:#39631b;background:#ebf6d8}
+.slot .hit1{color:#11675a;background:#dbf3ec}
+.slot .hit2{color:#8b5416;background:#fcf0d8}
+.caseLine.outcome{background:#f7f9f6;font-size:13px}
+.corePage .reason{padding:10px 0;color:#365a33;margin:0}
+.corePage details{border-top:1px solid #e5ebe2;padding:10px 0}
+.corePage summary{font-weight:650;cursor:pointer}
+.corePage details p{margin:8px 0 0}
+@media(max-width:760px){#tech-review.corePage{margin:0;padding:12px}.caseLine{font-size:12px}.caseLine>div:first-child{padding-left:5px}.caseLine i{display:none}.slot em{padding:4px}.caseLine small,.caseLine.outcome,.caseHead{font-size:11px}.cases button{padding:5px 9px}}
+@media(max-width:760px){.topbar h1 span{display:none}}
+</style>
+<style>
+.pg-id,.pg-grp,.newtag{display:none!important}
+.topbar .rainbow{background:url("prototype-mp/assets/logo-bird.png") center/contain no-repeat}
+#role{border:1px solid #d2ddcb;background:white;color:#32502b;border-radius:16px;padding:5px 8px}
+@media(min-width:761px){.info-bar{display:none}.sidebar{width:245px}}
+@media(max-width:760px){.topbar h1 span{display:none}}
+</style></head>
+<body>
+<div class="topbar">
+  <div class="rainbow"></div>
+  <h1>彩虹星球小程序<span> · 交互原型与设计规范（初稿）</span></h1><select id="role" hidden><option value="member">彩虹社员</option><option value="user">彩虹粉丝</option></select>
+  <button type="button" class="side-fold" id="side-fold" aria-expanded="true">收起目录</button>
+</div>
+<div class="main">
+  <nav class="sidebar">
+    <div id="page-list"></div>
+  </nav>
+  <div class="content">
+    <div class="info-bar">
+      <select class="mobile-pages" id="mobile-pages" aria-label="切换页面"></select>
+      <span class="pg-name" id="pg-name">首页</span>
+      <span class="pg-id" id="pg-id">#s-home</span>
+      <span class="pg-grp" id="pg-grp">首页与市集</span>
+    </div>
+    <div class="stage">
+      <div class="phone-box" id="phone-box"><div class="phone-wrap" id="phone-wrap">
+        <div class="phone-shell">
+          <iframe class="phone-iframe" id="proto-frame" src="prototype-mp/index.html?v=85#s-home"></iframe>
+        </div>
+        <div class="home-bar"></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+<script>
+const GROUPS=[{"label": "首页与市集", "pages": [{"id": "s-home", "title": "首页"}, {"id": "s-market", "title": "彩虹市集"}, {"id": "s-market-categories", "title": "商品分类与搜索"}, {"id": "s-product-detail", "title": "商品详情"}, {"id": "s-rainbow-say", "title": "合作社 · 彩虹说"}, {"id": "s-coop-demand", "title": "定制需求"}, {"id": "s-note-detail", "title": "笔记详情"}, {"id": "s-cart", "title": "购物车与结算"}]}, {"label": "健康与陪伴", "pages": [{"id": "s-ai-chat", "title": "小彩虹 AI 教练"}, {"id": "s-chat-recommend", "title": "对话推荐商品"}, {"id": "s-chat-diet", "title": "拍照记饮食"}, {"id": "s-chat-scale", "title": "体脂秤测量提醒"}, {"id": "s-chat-order", "title": "查询订单与物流"}, {"id": "s-health", "title": "健康档案"}, {"id": "s-device", "title": "智能设备管理"}, {"id": "s-task-center", "title": "健康任务中心"}]}, {"label": "我的", "pages": [{"id": "s-mine", "title": "个人中心"}, {"id": "s-member-hall", "title": "积分商城", "parent": "s-mine"}, {"id": "s-invite-member", "title": "邀请社员", "parent": "s-mine"}, {"id": "s-join", "title": "加入彩虹星球", "parent": "s-mine"}, {"id": "s-join-order", "title": "确认订单", "parent": "s-mine"}, {"id": "s-join-success", "title": "入社成功", "parent": "s-mine"}, {"id": "s-store-poster-reference", "title": "小店海报", "parent": "s-mine"}, {"id": "s-referral-data", "title": "好友风云榜", "parent": "s-mine"}, {"id": "s-order-list", "title": "我的订单"}, {"id": "s-rainbow", "title": "我的彩虹值"}]}];
+const list=document.getElementById('page-list');
+const frame=document.getElementById('proto-frame');
+const allPages=[];
+let cur;
+const branchToggles=new Map();
+function setBranchExpanded(id,expanded){
+  const toggle=branchToggles.get(id);
+  toggle.setAttribute('aria-expanded',expanded);
+  for(const item of list.querySelectorAll('[data-parent]')){
+    if(item.dataset.parent===id) item.hidden=!expanded;
+  }
+}
+GROUPS.forEach(g=>{
+  const head=document.createElement('div');
+  head.className='grp-head';
+  head.innerHTML=`<span class="dot"></span>${g.label}`;
+  list.appendChild(head);
+  g.pages.forEach(p=>{
+    p.group=g.label;
+    p.n=allPages.push(p);
+    const item=document.createElement('div');
+    item.className=p.parent?'page-item child':'page-item';
+    item.dataset.id=p.id;
+    if(p.parent) item.dataset.parent=p.parent;
+    item.innerHTML=`<span class="num">${p.n}</span><span class="name">${p.title}</span>${p.isNew?'<span class="newtag">V3</span>':''}`;
+    item.onclick=()=>goPage(p);
+    if(g.pages.some(page=>page.parent===p.id)){
+      const toggle=document.createElement('button');
+      toggle.type='button';
+      toggle.className='page-toggle';
+      toggle.setAttribute('aria-label','展开或折叠'+p.title);
+      toggle.setAttribute('aria-expanded','true');
+      toggle.innerHTML='<span aria-hidden="true">⌄</span>';
+      toggle.onclick=event=>{
+        event.stopPropagation();
+        setBranchExpanded(p.id,toggle.getAttribute('aria-expanded')!=='true');
+      };
+      branchToggles.set(p.id,toggle);
+      item.appendChild(toggle);
+    }
+    list.appendChild(item);
+  });
+});
+const mobilePages=document.getElementById('mobile-pages');
+GROUPS.forEach(g=>{const group=document.createElement('optgroup');group.label=g.label;g.pages.forEach(p=>{const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.parent?'　↳ '+p.title:p.n+' · '+p.title;group.appendChild(opt)});mobilePages.appendChild(group)});
+mobilePages.onchange=()=>{const p=allPages.find(p=>p.id===mobilePages.value);if(p)goPage(p)};
+let joinCheckout=null;let mineOrigin=false;let orderTab=0,ledgerReturn=null,sourceOrder=new URLSearchParams(location.search).get("sourceOrder");let mineView=new URLSearchParams(location.search).get('preview')==='user'?'user':'member',mallState=null,detail=false,newUser=false;
+const personalIds={2:'s-invite-member',4:'s-join',5:'s-join-order',6:'s-join-success',7:'s-store-poster-reference',8:'s-referral-data'};
+function personalAction(action){frame.contentWindow.postMessage({personalAction:action},'*')}
+function goPage(p,withinPersonal=false,joined=false,joinProduct=false){
+  if(cur?.id==='s-mine'&&p.id!=='s-mine')mineOrigin=true;
+  if(p.id==='s-mine'||p.id==='s-home')mineOrigin=false;
+  if(joinProduct&& cur?.id!=='s-join-success')mineView='user';
+  const fromSuccess=cur?.id==="s-join-success";
+  cur=p;window.refreshUI?.(p);
+  if(p.parent && branchToggles.has(p.parent)) setBranchExpanded(p.parent,true);
+  mobilePages.value=p.id;
+  document.querySelectorAll('.page-item').forEach(el=>el.classList.toggle('on',el.dataset.id===p.id));
+  document.getElementById('pg-name').textContent=p.title;
+  document.getElementById('pg-id').textContent='#'+p.id;
+  document.getElementById('pg-grp').textContent=p.group;
+
+ const role=document.getElementById('role')
+ role.hidden=p.id!=='s-mine'
+ role.value=mineView
+ role.onchange=()=>{mineView=role.value;goPage(cur)}
+  const personalKey=Object.keys(personalIds).find(k=>personalIds[k]===p.id);
+  if(p.id==='s-mine'){
+    setBranchExpanded('s-mine',true);
+    if(joined)newUser=true;
+    frame.src='personal.html?rev=84&embed='+(mineView==='user'?1:0)+'&bal='+(mallState?.bal??650)+(newUser?'&joined=1':'')
+  }else if(p.id==='s-member-hall'){
+    frame.src='points.html?v='+Date.now();
+  }else if(personalKey){
+    if(!withinPersonal)frame.src='personal.html?rev=84&embed='+personalKey+'&v='+Date.now()
+  }else{
+    frame.src=`prototype-mp/index.html?p=${p.id}&preview=${mineView}${joinProduct?'&product='+encodeURIComponent(joinProduct)+'&fromJoin=1'+(fromSuccess?'&success=1':''):''}${mineOrigin?'&mineOrigin=1':''}&v=${Date.now()}#${p.id}`;
+  }
+  fitPhone();
+  history.replaceState(null,'','#'+p.id);
+}
+addEventListener('message',event=>{
+  if(event.source!==frame.contentWindow)return;
+  const msg=event.data||{},jump=id=>goPage(allPages.find(x=>x.id===id));
+  if(cur.id==='s-join-success'){newUser=true;mineView='member'}
+  if(['s-join','s-join-success'].includes(cur.id)&&msg.joinProduct==='p-scale')return goPage(allPages.find(x=>x.id==='s-product-detail'),false,false,msg.joinProduct)
+  if(msg.switchMine){mineView=mineView==='user'?'member':'user';jump('s-mine');return}
+  if(msg.backToLedger&&ledgerReturn){detail={ledgerReturn};ledgerReturn=null;jump('s-member-hall');return}
+  if(cur.id==='s-join-order'&&msg.joinCheckout){joinCheckout=msg.joinCheckout;return}
+  if(msg.sourceOrder){ledgerReturn=msg.ledgerReturn;sourceOrder=msg.sourceOrder;jump("s-order-list");return}
+  if(msg.openOrders){orderTab=msg.tab||0;if(msg.fan!==undefined)mineView=msg.fan?'user':'member';jump('s-order-list');return}
+ if(msg.ordersReady){frame.contentWindow.postMessage({joinCheckout,hasJoin:newUser||sourceOrder==="JOIN000087",sourceOrder,returnToLedger:!!(sourceOrder&&ledgerReturn),fan:mineView==='user',orderRows:mineView==='user'||newUser?[]:(mallState?.orders||[]),tab:orderTab},'*');sourceOrder=null;orderTab=0;return}
+ if(msg.orderId){detail={id:msg.orderId};jump('s-member-hall');return}
+ if(msg.mallReady){frame.contentWindow.postMessage({startShop:true,state:newUser?{bal:0,logs:[],orders:[]}:mallState,detail},'*');detail=false;return}
+  if(msg.mallState){if(!newUser)mallState=msg.mallState;return}
+  if(Number.isInteger(msg.assetIndex)){jump('s-mine');frame.src+='&asset='+msg.assetIndex;return}
+  if(msg.showMall){detail=msg.detail;jump('s-member-hall');return}
+  if(msg.exitShop){jump('s-mine');return}
+  if(msg.returnSettings){jump('s-mine');frame.src+='&settings=1';return}
+  if(msg.native){if(allPages.some(x=>x.id===msg.native))jump(msg.native);else if(/^s-[a-z-]+$/.test(msg.native))frame.src='prototype-mp/index.html?mineOrigin=1&preview='+mineView+'#'+msg.native;return}
+  if(cur.id==='s-mine'&&personalIds[msg.personalPage]){goPage(allPages.find(x=>x.id===personalIds[msg.personalPage]),true);return}
+  if(Object.values(personalIds).includes(cur?.id)){
+    const n=event.data?.personalPage;
+    if(n===1){mineView='user';jump('s-mine');return}
+    if(n===0){mineView='member';goPage(allPages.find(p=>p.id==='s-mine'),false,!!event.data.joined)}
+    else if(personalIds[n]&&cur.id!==personalIds[n])goPage(allPages.find(p=>p.id===personalIds[n]),true);
+    return
+  }
+  const child=allPages.find(p=>p.parent==='s-mine'&&p.id===event.data?.rainbowReviewPage);
+  if(child)goPage(child);
+});
+window.menuHash=location.hash.slice(1);window.initialTrio=location.hash==='#s-trio';window.initialDiary=location.hash==='#s-diet-list';window.initialProfile=location.hash==='#s-profile';cur=allPages.find(p=>p.id===location.hash.slice(1))||allPages.find(x=>x.id==='s-home');
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('button,select,input,textarea,a')) return;
+  const visiblePages=allPages.filter(page=>page===cur || !page.parent || branchToggles.get(page.parent)?.getAttribute('aria-expanded')!=='false');
+  const i=visiblePages.indexOf(cur);
+  if(e.key==='ArrowDown'||e.key==='ArrowRight') cur=visiblePages[Math.min(i+1,visiblePages.length-1)];
+  else if(e.key==='ArrowUp'||e.key==='ArrowLeft') cur=visiblePages[Math.max(i-1,0)];
+  else return;
+  e.preventDefault();goPage(cur);
+});
+const PW=395,PH=832;
+goPage(cur);
+function fitPhone(){
+  const stage=document.querySelector('.stage');
+  const mobile=matchMedia("(max-width:760px)").matches;
+  const k=Math.max(.1,Math.min(1,(stage.clientHeight-(mobile?16:48))/PH,(stage.clientWidth-(mobile?16:stage.classList.contains('with-review')?350:48))/PW));
+  document.getElementById('phone-wrap').style.transform=`scale(${k})`;
+  Object.assign(document.getElementById('phone-box').style,{width:PW*k+'px',height:PH*k+'px'});
+}
+addEventListener('resize',fitPhone);fitPhone();
+
+const sideFold=document.getElementById('side-fold');
+function setSideCollapsed(collapsed){
+  document.body.classList.toggle('side-collapsed',collapsed);
+  sideFold.setAttribute('aria-expanded',collapsed?'false':'true');
+  sideFold.textContent=collapsed?'展开目录':'收起目录';
+  dispatchEvent(new Event('resize'));
+}
+sideFold.onclick=()=>setSideCollapsed(!document.body.classList.contains('side-collapsed'));
+</script>
+<script src="visual-review.js?v=84"></script><script src="meeting.js?v=85"></script></body>
+</html>
+
+

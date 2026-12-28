@@ -1,0 +1,127 @@
+#phone:has(.profile){font-family:"PingFang SC",sans-serif;color:#2b1d17;background:#fff!important}
+#phone .profile{background:linear-gradient(106deg,#f5fae9dd,#ffffff30),url(prototype-mp/assets/terrace.png) center 31%/cover}
+.profile .badge{background:#36591e;color:white;font-weight:500}
+.profile img{object-position:50% 2%;background:#fffaf2}
+.profile h2,.card h3{font-weight:600}
+.assets{background:linear-gradient(115deg,#263e25,#4c6935)}
+.metrics b{font-family:"Avenir Next",sans-serif;font-weight:600;color:#e1f9ad}
+.giftLink strong,.mineAction{background:#2b1d17;color:#c6f34b}
+.grid button{font-weight:500;color:#2b1d17}
+.grid i.ico{background:#f6f6f1;color:#392d24}
+.grid .ico svg{display:block;width:100%;height:100%}
+.grid button:active .ico{transform:scale(.94)}
+.mineLit{outline:2px solid #759e35!important;outline-offset:2px;box-shadow:0 0 0 5px #a9d45f40!important}
+.profile>*{cursor:pointer}
+#mineDetail{position:absolute;inset:0;z-index:15;background:#f5f6f3;color:#2b1d17;font:14px/1.6 "PingFang SC",sans-serif;overflow:auto;scrollbar-width:none;padding:0 14px 30px}
+#mineDetail nav{position:sticky;top:0;background:#f5f6f3;z-index:2;text-align:center;font-weight:600;font-size:17px;padding:40px 0 16px}
+#mineDetail nav button{position:absolute;left:0;font:30px/26px system-ui;width:36px}
+#mineDetail section{background:white;padding:8px 16px;border-radius:16px;margin:10px 0}
+#mineDetail p{color:#70675e}
+#mineDetail .line{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;text-align:left}
+#mineDetail .line+.line{border-top:1px solid #f3f2ee}
+#mineDetail .line span{color:#766f67;font-size:13px}
+#mineDetail .mineAction{width:100%;font-weight:600;padding:12px;border-radius:24px;margin:10px 0}
+#mineDetail input:not([type=checkbox]){border:0;border-bottom:1px solid #eee;padding:12px 0;width:100%;font:inherit;margin-bottom:12px}
+#mineDetail img{width:100%;border-radius:12px;margin-top:8px}
+#mineDetail .warn{color:#ac442f}
+.profile>div{min-width:0}
+.profile h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mineDetail .line span{max-width:64%}
+/* 社员卡沿用初稿，徽章与姓名分别响应点击。 */
+#phone .profile{
+ position:relative;isolation:isolate;container-type:inline-size;
+ aspect-ratio:1824/647;margin-top:4px;padding:0;display:block;background:none;border-radius:0;cursor:default
+}
+#phone .profile:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:url("社员卡田垄.svg") center/100% 100% no-repeat
+}
+#phone .profile img{position:absolute;left:6.5%;top:53.5%;transform:translateY(-50%);width:17cqw;height:17cqw;object-position:50% 1%;border-width:2px}
+#phone .profile .homeEntry{position:absolute;top:53.5%;transform:translateY(-50%);left:27%;max-width:31%;font-size:clamp(18px,5.8cqw,23px);line-height:44px;color:#2b241d}
+#phone .profile .badge{position:absolute;left:60.5%;top:0;width:30.3%;height:79%;padding:0;border-radius:50%;background:url("彩虹社员品牌绿效果稿.png") 84.04% 47.04% /341.8% 162.78% no-repeat;color:transparent;font-size:0}
+#screen .assets{background:#fff;color:#2b1d17;container-type:inline-size}
+.assets .between h3{font-size:16px}
+.assets .between button{color:#776e66}
+.assets .metrics{margin:17px -9px 16px;gap:0}
+.assets .metrics button{position:relative;min-width:0;background:none;padding:0;border-radius:0}
+.assets .metrics button+button:before{content:"";position:absolute;left:0;top:10%;height:80%;width:1px;background:#eeeae3}
+.amount{display:flex;align-items:center;justify-content:center;gap:5px}
+.amount img{width:23px;height:23px}
+.amount b{font:600 clamp(21px,8.2cqw,26px)/32px "Avenir Next",system-ui;color:#2b1d17}
+.assetLabel{display:block;font-size:13px;color:#645b52;margin-top:3px}
+/* 仅取确认稿中信封区域 (470,388) 至 (1360,842)，文字与按钮独立排版 */
+.assets .giftLink{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#fff8e8,#f3e7cb 45%,#e0d6b6)!important;color:#2b1d17;min-height:80px;padding:10px 12px;justify-content:space-between;gap:0;border:none;border-radius:12px}
+.assets .giftLink:before{display:none}
+.assets .memberLetter{position:absolute;inset:0 26%;z-index:-1;background:url("社员专属信封.png") 53.17% 89.61% / 199.326% 195.375% no-repeat;mask-image:linear-gradient(90deg,transparent,#000 9% 94%,transparent)}
+.assets .giftName{flex-direction:column;gap:4px;flex:none;text-align:left}
+.assets .giftName b{color:#2b1d17;font-size:17px;letter-spacing:0}
+.assets .giftName em{font:400 12px/17px "PingFang SC",sans-serif;color:#59432f;letter-spacing:4px}
+.assets .giftLink strong{font-size:13px;padding:7px 11px;white-space:nowrap;background:#2b1d17;color:#c6f34b}
+.assets .giftLink:active{filter:brightness(.96)}
+@container (max-width:320px){.assets .giftLink{padding-inline:8px}.assets .giftLink strong{padding-inline:8px}.assets .giftName b{font-size:15px}.assets .giftName em{letter-spacing:3px}.assets .memberLetter{inset-inline:27%}}
+@container (max-width:286px){.amount img{width:20px;height:20px}}
+
+#phone #screen:has(>.identityTop){background:#f5f5f3}
+.identityTop{margin:0 -13px;padding:0 13px 10px;background:#fff;display:flow-root}
+#mineDetail.accountPage{background:#f5f5f3;padding:0}
+#mineDetail.accountPage nav{background:white;padding:36px 0 12px}
+#mineDetail.accountPage nav button{left:10px}
+#mineDetail.accountPage section{margin:12px 13px;padding:2px 16px}
+.accountPage .faceHero{display:flex;justify-content:center;background:white;padding:14px 0 22px}
+.accountPage .faceHero button{position:relative;font-size:13px;color:#6c6159}
+#mineDetail .faceHero img{display:block;width:84px;height:84px;object-fit:cover;border-radius:50%;margin:0 auto 10px;background:#f6f3ec}
+.faceHero i{position:absolute;top:58px;right:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid white;background:#392d24;color:white}
+.accountPage .line span{max-width:70%;overflow-wrap:anywhere}
+.editAccount{position:absolute;inset:0;background:#20171055;display:flex;align-items:flex-end;z-index:5}
+.editAccount>div{background:white;border-radius:20px 20px 0 0;padding:20px 20px 30px;text-align:center;width:100%}
+.editAccount button,.editAccount label{display:block;cursor:pointer;width:100%;padding:14px 0;border-bottom:1px solid #f4f2ef}
+.editAccount .dismiss{color:#786d64;border:none}
+.editAccount form button{background:#392d24;color:white;border-radius:24px}
+.editAccount small{color:#a54224}
+#mineDetail.accountPage nav{padding:25px 0 12px}
+.memory{text-align:center;position:relative;isolation:isolate;background:linear-gradient(#ffffffa3,#fff 60%),url("03_彩虹光晕.svg") center 3px/233px auto no-repeat white;padding:19px 0 47px}
+.memory:after,.memory:before{content:"";position:absolute;bottom:0;inset-inline:0;height:91px;z-index:-1;pointer-events:none}
+.memory:before{background:url("02_远山与丘陵.svg") center bottom/100% 100% no-repeat;opacity:.42;filter:saturate(.7)}
+.memory:after{background:url("01_田野与阡陌.svg") center bottom/100% 100% no-repeat;opacity:.52;height:46px}
+.portrait{width:86px;height:86px;position:relative;margin:auto}
+#mineDetail .portrait img{display:block;width:86px;height:86px;object-fit:cover;border-radius:50%;margin:0;background:#f7f5ee;border:3px solid white;box-shadow:0 0 0 1px #d6ae60,0 4px 16px #70532516}
+#mineDetail .visitor img{box-shadow:0 0 0 1px #abcd82}
+.officialSeal{position:absolute;bottom:-2px;right:-7px;width:36px;height:36px;border-radius:50%;background:url("彩虹社员品牌绿效果稿.png") 84.04% 47.04% /341.8% 162.78% no-repeat;box-shadow:0 0 0 2px #fff}
+.displayName{position:relative;margin:10px auto 0;max-width:74%;display:block}
+.displayName b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:22px;font-weight:600}
+.displayName svg{position:absolute;left:calc(100% + 7px);top:50%;transform:translateY(-50%);color:#82786f}
+.memberNo{font-size:12px;color:#79694f;letter-spacing:1px}
+.since{font-size:12px;color:#756d61;margin-top:14px}
+.anniversary{font-weight:500;font-size:14px;color:#39462a}
+.anniversary b{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+#mineDetail .footsteps,#mineDetail .basics{padding-top:13px}
+.footsteps>div{display:flex;padding:9px 0 12px}
+.footsteps>div>div{flex:1;text-align:center;font-size:12px}
+.footsteps>div>div+div{border-left:1px solid #f1ede7}
+.footsteps b{font-size:21px;font-weight:600}
+.footsteps small{display:block;color:#81766a}
+#mineDetail.accountPage .line{min-height:45px}
+#mineDetail .signature{text-align:center;padding:10px 0 33px}
+#mineDetail .signature img{width:148px;opacity:.72}
+.editAccount select{width:100%;margin:14px 0;padding:12px;background:#f5f5f3;border:0;font-size:16px;border-radius:9px}
+#mineDetail:has(.editAccount){overflow:hidden}
+
+
+.profile .homeEntry{cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;min-width:0}
+.profile .homeEntry h2{min-width:0;font-size:20px;line-height:26px;margin:0;font-weight:600}
+.profile .homeEntry svg{flex:none;color:#403522;opacity:.81}
+.profile .homeEntry.mineLit:not(:focus-visible){outline:none!important;box-shadow:none!important}
+
+#phone.fan .profile .badge{display:none}
+#phone>.editAccount{z-index:999}
+#phone>.editAccount form input{box-sizing:border-box;width:100%;margin:16px 0;padding:12px;background:#f5f5f3;border:0;border-radius:9px;font-size:16px;color:#2b241d}
+#phone .profile .badge,#mineDetail .officialSeal{cursor:default}
+
+#mineDetail.simpleSettings section{padding:0 16px}
+#mineDetail.simpleSettings .line{min-height:50px;font-size:15px}
+#mineDetail.simpleSettings .mineAction{display:block;width:100%;height:50px;background:none;color:#392d24;font-size:15px;font-weight:500;margin:0;padding:0}
+
+#screen .assets .metrics .amount b{font:600 28px/36px "Avenir Next",sans-serif;color:#1a1a1a;font-variant-numeric:tabular-nums}
+#screen .assets .metrics .assetLabel{color:#666;font-size:13px}
+#screen .assets .metrics button+button:before{background:#eee}
+#screen .assets .between h3{color:#1a1a1a}

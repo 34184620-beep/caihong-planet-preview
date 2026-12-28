@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 116">
+<title>彩虹帆布袋与积分卡</title>
+<defs>
+<g id="bird" fill="currentColor" stroke="none">
+<path fill-rule="evenodd" d="M1 23 10 14Q17 21 21 13L16 5Q21 0 25 4L31 10 21 21Q16 26 10 21L6 25Q3 27 1 23M24 10a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0"/>
+<path d="M6 4Q12 -1 15 3L21 12Q15 16 12 12Z M5 7L12 14Q15 17 20 14Q15 20 10 15L4 9Z"/>
+</g>
+</defs>
+<ellipse cx="77" cy="108" rx="47" ry="4" fill="#34421c" opacity=".14"/>
+<g fill="none" stroke="#403422" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#fffbe3" stroke-width="3" d="m12 46-7-4m9-4-2-6m121 29 8-4m-7 12 6 1"/>
+<g transform="rotate(6 75 58)">
+<path d="M21 39 40 30 132 29 115 43Z" fill="#cfac75"/>
+<path d="M56 37C58 -8 100 -8 105 36L98 38C94 1 65 2 63 38Z" fill="#639136"/>
+<circle cx="45" cy="34" r="18" fill="#ffb324"/>
+<path d="M30 36Q47 45 59 26L57 43H32Z" fill="#f58623" stroke="none"/>
+<path d="M42 17Q28 1 17 10Q22 21 42 17M42 17Q39 6 50 3Q52 10 42 17" fill="#49752d"/>
+<path d="M34 28q1-3 4-4" stroke="#fff5cd" stroke-width="3"/>
+<g transform="rotate(-18 102 30)">
+<rect x="77" y="11" width="49" height="34" rx="5" fill="#e64332"/>
+<path d="M82 15h37" stroke="#ff9483"/>
+<use href="#bird" transform="translate(96 18) scale(.46)" color="#fffbec"/>
+</g>
+<path d="M111 41 132 29 128 92 112 106Z" fill="#ead6ac"/>
+<path d="M123 41 119 88 112 104" stroke="#b89e70" stroke-width="1"/>
+<path d="M20 39Q66 43 114 40L113 101Q113 107 106 107H32Q24 107 24 100Z" fill="#fff7df"/>
+<path d="M22 45Q68 49 113 46" stroke="#d9b888" stroke-dasharray="2 3" stroke-width="1"/>
+<path d="M35 95 33 38C32 -5 98 -6 99 39L99 95H91L91 39C90 6 40 6 41 38L43 95Z" fill="#89b83e"/>
+<path d="M39 89 37 42M95 89V42" stroke="#f7f4b5" stroke-width="1" stroke-dasharray="2 3"/>
+<use href="#bird" transform="translate(48 54) scale(1.15)" color="#db3826"/>
+<path d="M24 89Q69 93 113 90V103Q113 107 107 107H32Q24 107 24 100Z" fill="#89b83e"/>
+<path d="M113 90 129 78 128 92 112 106Z" fill="#608631"/>
+<path d="M29 94Q65 97 108 95" stroke="#fff4bb" stroke-width="1" stroke-dasharray="2 3"/>
+</g></g></svg>
