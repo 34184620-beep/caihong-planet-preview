@@ -51,9 +51,9 @@ function install(id,home){
   up.hidden=hero||sc.scrollTop<sc.clientHeight
   const height=rail.offsetHeight
   const edge=hero?false:left
-  let x=edge?12:page.clientWidth-(hero?62:52)
+  let x=edge?12:page.clientWidth-52
   let bottom=h-100-height,min=home?145:Math.max(145,(sc.getBoundingClientRect().top-box.top)/scale+6)
-  let y=hero?467+Math.round((bottom-467)*Math.min(1,sc.scrollTop/105)):clamp(custom??bottom,min,bottom)
+  let y=hero?Math.round((q("#v3-home-search").getBoundingClientRect().top-box.top)/scale-2):clamp(custom??bottom,min,bottom)
   if(!hero&&height){
    if(id==='market')min=Math.max(min,(q('#v3-market-shortcuts').getBoundingClientRect().bottom-box.top)/scale+4)
    const ranges=[]

@@ -3,14 +3,14 @@ const q=s=>document.querySelector(s),home=q('#s-home')
 document.head.insertAdjacentHTML('beforeend',`<style>
 #s-home{--scene:url(assets/terrace.png)}
 #s-home[data-scene="1"]{--scene:url(assets/window.png)}
-#s-home .v3-hero-stage{padding:86px 16px 110px;background:linear-gradient(#ffffffe0 0%,#ffffff61 19%,transparent 33%,transparent 73%,#fff9 93%,#F3F5EF),var(--scene) center center/cover}
+#s-home .v3-hero-stage{padding:101px 12px 110px;background:linear-gradient(#d7eaff38 0%,#ffffff24 19%,transparent 33%,transparent 73%,#fff9 93%,#F3F5EF),var(--scene) center center/cover}
 #s-home .v3-bubble{backdrop-filter:blur(6px)}
 #s-home .profileRow b{font-size:16px}
 #s-home .v3-mascot-shadow{background:radial-gradient(ellipse,#5b392565,transparent 70%)}
 #s-home .v3-hero-top{padding:0;gap:10px}
 #s-home .v3-user-pill{flex:0 0 auto;display:flex;cursor:default}
 #s-home .v3-home-search,#s-home .v3-home-cart{width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;background:#fffc;border-radius:20px;color:#2b1d17;padding:0;box-shadow:0 2px 8px #44301408}
-#s-home .v3-home-search{margin-left:auto;margin-right:8px;width:clamp(110px,calc(100% - 148px),164px);height:44px;border-radius:22px;box-shadow:none;justify-content:flex-start;padding-left:14px;background:#ffffffd9;color:#666;gap:7px;font:400 14px "PingFang SC",sans-serif}
+#s-home .v3-home-search{margin-left:auto;margin-right:48px;width:76px;height:36px;border-radius:22px;box-shadow:none;justify-content:center;padding:0;background:#ffffffd9;color:#666;gap:4px;font:400 14px "PingFang SC",sans-serif}
 #s-home .v3-home-search svg{width:17px;height:17px}
 #s-home .v3-home-cart{position:absolute;top:465px;right:22px;z-index:23;width:42px;height:42px;border-radius:50%;background:#fffffff2;box-shadow:0 3px 12px #38251524}
 #s-home .v3-home-cart i{background:#f04d3c}
@@ -18,15 +18,15 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #dressOpen:active{opacity:.6}
 #s-home .v3-home-search[data-focus-ui]{outline:none!important}
 #s-home .v3-stage-arena{height:382px;margin-top:2px}
-#s-home .v3-mascot-halo{width:150px;height:310px;margin:9px 0 0;background:none;position:absolute;top:0}
-#s-home .v3-mascot-halo img{height:310px;width:auto;max-width:none;flex:none;filter:drop-shadow(0 6px 9px #475e2315)}
+#s-home .v3-mascot-halo{width:150px;height:320px;margin:0;background:none;position:absolute;top:2px}
+#s-home .v3-mascot-halo img{height:320px;width:auto;max-width:none;flex:none;filter:drop-shadow(0 6px 9px #475e2315)}
 #s-home .v3-mascot-halo{touch-action:manipulation}
-#s-home .greetingPose{position:absolute;inset:0 -80px;pointer-events:none;background:url(assets/greetings.png) no-repeat;background-size:400% 200%;opacity:0;filter:drop-shadow(0 6px 9px #475e2315)}
+#s-home .greetingPose{position:absolute;inset:0 -85px;pointer-events:none;background:url(assets/greetings.png) no-repeat;background-size:400% 200%;opacity:0;filter:drop-shadow(0 6px 9px #475e2315)}
 #s-home .greetingPose,#s-home .v3-mascot-halo img{transition:opacity 95ms ease-out}
 #s-home .greeting .greetingPose{opacity:1}
 #s-home .greeting img{opacity:0}
 @media(prefers-reduced-motion:reduce){#s-home .greetingPose,#s-home .v3-mascot-halo img{transition:none}}
-#s-home .v3-mascot-shadow{position:absolute;top:313px;width:110px;height:17px}
+#s-home .v3-mascot-shadow{position:absolute;top:307px;width:110px;height:17px}
 #s-home .v3-mascot-say{position:absolute;bottom:11px;margin:0;font-size:12px;border:none;padding:6px 14px}
 #s-home .v3-bubble{
  width:var(--dia);height:var(--dia);padding:0;border:1px solid #fffe;gap:1px;
@@ -39,25 +39,23 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #s-home .v3-bubble span{font:400 12px/16px "PingFang SC",sans-serif;color:#405A2D;margin:0}
 #s-home .v3-bubble[data-step="2"]{visibility:hidden;pointer-events:none;animation:none}
 #s-home .v3-bubble[data-focus-ui]{outline:none!important}
-#s-home .brandHello{position:absolute;z-index:6;top:17px;left:max(2%,calc(50% - 150px));background:#fffffff2;color:#273126;text-align:left;white-space:nowrap;font:400 13px/19px "PingFang SC",sans-serif;padding:8px 14px;border:0;border-radius:22px;filter:drop-shadow(0 3px 6px #28353f17);cursor:pointer}
-#s-home .brandHello:after{content:"";position:absolute;right:14px;bottom:-10px;width:19px;height:14px;background:white;clip-path:polygon(0 0,60% 0,100% 100%)}
-#s-home .v3-stage-arena:not(.hasNotice) #v3-mascot-say{visibility:hidden;pointer-events:none}
-#s-home .v3-mascot-halo{margin:0;top:57px;height:300px;transform-origin:top center}
-#s-home .v3-mascot-halo img{height:300px}
-#s-home .greetingPose{inset:0 -75px}
-#s-home .v3-mascot-shadow{top:345px}
-#s-home .v3-b1,#s-home .v3-b4{top:92px}
-#s-home .v3-b2,#s-home .v3-b5{top:184px}
-#s-home .v3-b3,#s-home .v3-b6{top:276px}
-#s-home .v3-b1,#s-home .v3-b3{left:10%}
-#s-home .v3-b4,#s-home .v3-b6{right:10%}
-#s-home .v3-b2{left:1%}
-#s-home .v3-b5{right:1%}
-#s-home .hasNotice .v3-mascot-halo{scale:.87}
-#s-home .hasNotice .v3-mascot-shadow{top:306px}
-#s-home .hasNotice .v3-b3,#s-home .hasNotice .v3-b6{top:259px}
-@media(max-width:350px){#s-home .v3-b1,#s-home .v3-b3{left:4%}#s-home .v3-b4,#s-home .v3-b6{right:4%}}
-@media(prefers-reduced-motion:no-preference){#s-home .v3-bubble,#s-home .v3-mascot-halo,#s-home .v3-mascot-shadow{transition:top .32s ease}}
+#s-home .brandHello{position:absolute;z-index:6;top:46px;left:50%;transform:translateX(-50%);width:min(47%,calc(100% - 202px),184px);padding:0;border:0;background:none;color:#365829;font:600 13px/17px "PingFang SC",sans-serif;letter-spacing:4px;white-space:nowrap;cursor:pointer}
+#s-home .brandHello .script{display:block;height:clamp(37px,12vw,46px);margin-top:-7px;background:#365829;mask:url("../08_把自己重新养一遍.png") center/100% 100% no-repeat}
+#s-home .brandHello svg{display:block;width:39%;margin:-10px 0 0 46%;overflow:visible}
+#s-home .v3-user-pill .homeName{color:#262626;font:500 15px/22px "PingFang SC",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-home #dressOpen{margin-left:0}
+#s-home .v3-b1{top:17px;left:14%}
+#s-home .v3-b4{top:30px;right:13%}
+#s-home .v3-b2{top:126px;left:0}
+#s-home .v3-b5{top:133px;right:2%}
+#s-home .v3-b3{top:244px;left:13%}
+#s-home .v3-b6{top:250px;right:14%}
+#s-home .v3-bubble[data-step="1"]{background:radial-gradient(#d2fa88e8,#e2f9b9db 48%,#ffffffbd 74%)}
+#s-home .v3-stage-arena #v3-mascot-say{width:212px;justify-content:space-between;font-weight:400;color:#424242;bottom:12px}
+#s-home .v3-stage-arena #v3-mascot-say:before{display:none}
+#s-home .v3-sheet-zone .v3-king5 .kic{width:38px;height:38px;border-radius:11px;color:#476924;box-shadow:0 3px 11px #26390f0b}
+#s-home .v3-king5 .kic svg{width:22px;height:22px}
+@media(max-width:350px){#s-home .brandHello{width:min(40%,calc(100% - 198px));font-size:11px;letter-spacing:2px}#s-home .v3-b1{left:7%}#s-home .v3-b4{right:7%}}
 @keyframes dew{0%,100%{translate:0 2px}50%{translate:0 -2px}}
 #s-home .spark{position:absolute;z-index:9;width:12px;height:12px;pointer-events:none;filter:drop-shadow(0 0 3px #fff5ad)}
 #s-home .spark:before{content:"";position:absolute;inset:0;background:radial-gradient(white 12%,#ffdc71 65%);clip-path:polygon(50% 0,62% 37%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 37%)}
@@ -107,7 +105,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 const icon=(path,w=21)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>'
 home.append(q('.v3-home-cart'))
 const search=q('#v3-home-search')
-search.innerHTML=icon('<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>')+'<span>搜索好物</span>'
+search.innerHTML=icon('<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>')+'<span>搜索</span>'
 q('.v3-home-cart span').outerHTML=icon('<path d="M2 3h3l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>')
 const paths=[
  '<path d="M4.5 6.5h3l1.8-3h5.4l1.8 3h3A2.5 2.5 0 0 1 22 9v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18V9a2.5 2.5 0 0 1 2.5-2.5Z"/><circle cx="12" cy="13" r="4.1"/>',
@@ -146,10 +144,11 @@ function rest(){
 }
 const hello=document.createElement('button')
 hello.className='brandHello'
-hello.innerHTML='在彩虹星球，<br>把自己重新养一遍'
+hello.innerHTML='在彩虹星球，<span class="script"></span><svg aria-hidden="true" viewBox="0 0 70 15"><path d="M1 14C22 -1 60 16 62 5" stroke="#94bd47" fill="none"/><path d="M62 6Q55 6 55 1Q61 1 62 6Q63 0 69 0Q68 6 62 6" fill="#88b638"/></svg>'
 hello.setAttribute('aria-label','在彩虹星球，把自己重新养一遍。进入小彩虹 AI 对话')
 hello.onclick=()=>App.go('s-ai-chat')
-mascot.before(hello)
+q('#s-home .v3-hero-stage').prepend(hello)
+q('.v3-user-pill').insertAdjacentHTML('beforeend','<b class="homeName">江山</b>')
 async function greet(duration=1600){
  if(waiting||mascot.classList.contains('greeting'))return
  waiting=true
@@ -269,10 +268,10 @@ else home.style.removeProperty('--scene')}})
  document.querySelector('#viewport').append(sheet)
  sheet.onclick=e=>{if(e.target===sheet||e.target.closest('button'))sheet.hidden=true}
  addEventListener('keydown',e=>{if(e.key==='Escape')sheet.hidden=true})
- let current=1,base=1,restore,previewInvite=false
+ let current=1,base=1,restore
  function display(n){
   clearTimeout(restore);current=n
-  arena.classList.toggle('hasNotice',n!==1||previewInvite)
+
   const [,label,,target]=prompts[n]
   say.innerHTML='<span>'+label+'</span><i aria-hidden="true"><u></u><u></u><u></u><u></u></i>'
   say.setAttribute('aria-label',label+' · '+target)
@@ -298,7 +297,7 @@ else home.style.removeProperty('--scene')}})
   if(!Number.isInteger(n)||n<0||n>5)return
   sheet.hidden=true
   if(!document.querySelector('#s-home.active'))App.go('s-home')
-  previewInvite=n===1
+
   reset(n===5?'done':n===4?'reward':'mix',n)
   document.querySelector('#s-home .scroll')?.scrollTo(0,0)
  })
@@ -327,7 +326,7 @@ else home.style.removeProperty('--scene')}})
   b.disabled=true
   if(!reduced.matches)await b.animate([{scale:1},{scale:.88},{scale:1.07},{scale:1}],180).finished.catch(()=>{})
   if(id!==epoch)return
-  previewInvite=false
+
   if(!steps[i]){
    if(i){b.disabled=false;App.go(routes[i]);return}
    steps[i]=1;draw(i);update(6)
@@ -350,7 +349,7 @@ else home.style.removeProperty('--scene')}})
   if(current===5)App.mpToast('打卡能量 +1','success',950)
  }
  bubbles.forEach((b,i)=>{
-  b.style.setProperty('--dia',50+'px')
+  b.style.setProperty('--dia','clamp(46px, 14vw, 56px)')
   b.style.setProperty('--period',3.2+i*.24+'s')
   b.style.setProperty('--delay',-i*.71+'s')
   b.onclick=()=>tap(i)
@@ -359,7 +358,7 @@ else home.style.removeProperty('--scene')}})
  addEventListener('message',e=>{
   if(e.source!==parent||!Object.hasOwn(modes,e.data?.dewMode))return
   if(!document.querySelector('#s-home.active'))App.go('s-home')
-  previewInvite=false
+
   reset(e.data.dewMode)
   if(e.data.dewMode==='last')replay=setTimeout(()=>tap(0),650)
  })
