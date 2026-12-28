@@ -30,45 +30,35 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #s-home .v3-mascot-say{position:absolute;bottom:11px;margin:0;font-size:12px;border:none;padding:6px 14px}
 #s-home .v3-bubble{
  width:var(--dia);height:var(--dia);padding:0;border:1px solid #fffe;gap:1px;
- background:rgba(249,252,244,.62);backdrop-filter:blur(10px) saturate(.74);-webkit-backdrop-filter:blur(10px) saturate(.74);
+ background:rgba(255,255,255,.79);backdrop-filter:blur(10px) saturate(.74);-webkit-backdrop-filter:blur(10px) saturate(.74);
  box-shadow:inset 0 1px 5px #fff9,0 4px 13px #24361120;
  animation:dew var(--period) ease-in-out var(--delay) infinite;transition:background-color .28s,box-shadow .28s
 }
-#s-home .v3-bubble[data-step="1"]{
- background:radial-gradient(ellipse at 48% 51%,#e1ffaafb 5%,#d8fa99cc 43%,#fbffecaf 72%),linear-gradient(140deg,#c8f9ffba,#fff7bda1 55%,#edceffad);
- box-shadow:inset 0 0 7px 2px #fffc,0 0 12px #c6ed7f70,0 3px 9px #5346251f;
-}
-#s-home .v3-bubble[data-step="1"]:before{
- content:"";position:absolute;inset:-1px;border-radius:50%;pointer-events:none;
- background:conic-gradient(from -20deg,#fff,#a2efff 12%,#fbb5d9 22%,#ffeda2 34%,#fff 40%,#98e5ff 48%,#d6baff 58%,#ffbfc9 67%,#ffed94 77%,#fff 84%,#c7b9ff 94%,#fff);
- padding:2px;-webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
- animation:rainShine 5s ease-in-out var(--delay) infinite
-}
-#s-home .v3-bubble[data-step="1"]:after{
- content:"";position:absolute;inset:1px;border-radius:50%;pointer-events:none;
- background:radial-gradient(ellipse 14% 6% at 49% 10%,white 35%,#fffa 60%,transparent),radial-gradient(ellipse 22% 5% at 52% 94%,#fff,transparent);transform:rotate(-35deg)
-}
-@keyframes rainShine{0%,100%{opacity:.72}50%{opacity:1}}
-#s-home .v3-bubble b{font:700 19px/20px -apple-system,sans-serif;color:#38651E}
-#s-home .v3-bubble span{font:500 12px/16px "PingFang SC",sans-serif;color:#405A2D;margin:0}
+#s-home .v3-bubble[data-step="1"]{background:linear-gradient(#f6fcefee,#e3f4cbee)}
+#s-home .v3-bubble b{font:600 16px/18px -apple-system,sans-serif;color:#38651E}
+#s-home .v3-bubble span{font:400 12px/16px "PingFang SC",sans-serif;color:#405A2D;margin:0}
 #s-home .v3-bubble[data-step="2"]{visibility:hidden;pointer-events:none;animation:none}
 #s-home .v3-bubble[data-focus-ui]{outline:none!important}
-#s-home .v3-b1{left:16%;top:9px}
-#s-home .v3-b2{left:0;top:120px}
-#s-home .v3-b3{left:13%;top:241px}
-#s-home .v3-b4{right:13%;top:31px}
-#s-home .v3-b5{right:1%;top:139px}
-#s-home .v3-b6{right:15%;top:252px}
-#s-home .brandHello{position:absolute;z-index:6;top:10px;left:calc(50% - 140px);background:rgba(255,255,255,.96);color:#191919;text-align:left;white-space:nowrap;font:500 14px/20px "PingFang SC",sans-serif;padding:5px 14px;border:0;border-radius:25px;filter:drop-shadow(0 4px 7px #28353f22);cursor:pointer}
-#s-home .brandHello:after{content:"";position:absolute;right:31px;bottom:-9px;width:22px;height:14px;background:white;clip-path:polygon(0 0,65% 0,100% 100%)}
-#s-home .v3-mascot-halo{margin:0;top:49px;height:276px}
-#s-home .v3-mascot-halo img{height:276px}
-#s-home .greetingPose{inset:0 -63px}
-#s-home .v3-b1{top:69px;left:10%}
-#s-home .v3-b4{top:69px;right:10%}
-#s-home .v3-b2,#s-home .v3-b5{top:157px}
-#s-home .v3-b3,#s-home .v3-b6{top:246px}
-@media(max-width:350px){#s-home .brandHello{left:3%;font-size:13px}#s-home .v3-b1{left:4%}#s-home .v3-b4{right:4%}}
+#s-home .brandHello{position:absolute;z-index:6;top:17px;left:max(2%,calc(50% - 150px));background:#fffffff2;color:#273126;text-align:left;white-space:nowrap;font:400 13px/19px "PingFang SC",sans-serif;padding:8px 14px;border:0;border-radius:22px;filter:drop-shadow(0 3px 6px #28353f17);cursor:pointer}
+#s-home .brandHello:after{content:"";position:absolute;right:14px;bottom:-10px;width:19px;height:14px;background:white;clip-path:polygon(0 0,60% 0,100% 100%)}
+#s-home .v3-stage-arena:not(.welcoming) .brandHello,#s-home .v3-stage-arena.welcoming #v3-mascot-say{visibility:hidden;pointer-events:none}
+#s-home .v3-mascot-halo{margin:0;top:19px;height:300px}
+#s-home .v3-mascot-halo img{height:300px}
+#s-home .greetingPose{inset:0 -75px}
+#s-home .v3-stage-arena.welcoming .v3-mascot-halo{top:57px}
+#s-home .v3-stage-arena.welcoming .v3-mascot-shadow{top:345px}
+#s-home .v3-b1,#s-home .v3-b4{top:46px}
+#s-home .v3-b2,#s-home .v3-b5{top:142px}
+#s-home .v3-b3,#s-home .v3-b6{top:238px}
+#s-home .v3-b1,#s-home .v3-b3{left:10%}
+#s-home .v3-b4,#s-home .v3-b6{right:10%}
+#s-home .v3-b2{left:1%}
+#s-home .v3-b5{right:1%}
+#s-home .v3-stage-arena.welcoming .v3-b1,#s-home .v3-stage-arena.welcoming .v3-b4{top:92px}
+#s-home .v3-stage-arena.welcoming .v3-b2,#s-home .v3-stage-arena.welcoming .v3-b5{top:184px}
+#s-home .v3-stage-arena.welcoming .v3-b3,#s-home .v3-stage-arena.welcoming .v3-b6{top:276px}
+@media(max-width:350px){#s-home .v3-b1,#s-home .v3-b3{left:4%}#s-home .v3-b4,#s-home .v3-b6{right:4%}}
+@media(prefers-reduced-motion:no-preference){#s-home .v3-bubble,#s-home .v3-mascot-halo,#s-home .v3-mascot-shadow{transition:top .32s ease}}
 @keyframes dew{0%,100%{translate:0 2px}50%{translate:0 -2px}}
 #s-home .spark{position:absolute;z-index:9;width:12px;height:12px;pointer-events:none;filter:drop-shadow(0 0 3px #fff5ad)}
 #s-home .spark:before{content:"";position:absolute;inset:0;background:radial-gradient(white 12%,#ffdc71 65%);clip-path:polygon(50% 0,62% 37%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 37%)}
@@ -154,6 +144,7 @@ function rest(){
  clearTimeout(endGreeting)
  waiting=false
  mascot.classList.remove('greeting')
+ mascot.parentElement.classList.remove('welcoming')
 }
 const hello=document.createElement('button')
 hello.className='brandHello'
@@ -169,8 +160,11 @@ async function greet(duration=1600){
  waiting=false
  greeting.style.backgroundPosition=(chosen%4*100/3)+'% '+(chosen>3?100:0)+'%'
  mascot.classList.add('greeting')
+ mascot.parentElement.classList.add('welcoming')
  endGreeting=setTimeout(rest,duration)
 }
+home.addEventListener('click',e=>{if(e.target.closest('.v3-bubble'))rest()},true)
+addEventListener('message',e=>{if(e.source===parent&&(Number.isInteger(e.data?.talkSelect)||e.data?.dewMode))rest()})
 mascot.onclick=()=>greet()
 mascot.onkeydown=e=>{
  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)greet()}
@@ -179,7 +173,7 @@ let wasActive=false
 function onHome(){
  const active=home.classList.contains('active')
  if(active&&!wasActive)greet(6000)
- if(!active)rest()
+ if(!active&&wasActive)rest()
  wasActive=active
 }
 new MutationObserver(onHome).observe(home,{attributes:true,attributeFilter:['class']})
@@ -356,7 +350,7 @@ else home.style.removeProperty('--scene')}})
   if(current===5)App.mpToast('打卡能量 +1','success',950)
  }
  bubbles.forEach((b,i)=>{
-  b.style.setProperty('--dia',[58,60,54,54,52,56][i]+'px')
+  b.style.setProperty('--dia',50+'px')
   b.style.setProperty('--period',3.2+i*.24+'s')
   b.style.setProperty('--delay',-i*.71+'s')
   b.onclick=()=>tap(i)
