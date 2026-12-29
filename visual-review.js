@@ -210,44 +210,164 @@ for(const [id,list] of Object.entries({
    "#v3-pd-buy"
   ]
  ],
- "s-rainbow-say": [
-  ["首图", ".v3-coop-cover.is-life"],
-  ["提出新需求", "#rc-new"],
-  ["早餐燕麦", "#rc-track button"],
-  ["我的参与", "#rc-mine"],
-  ["基地走访", "#coop-farms button"],
-  ["合作社动态", ".co-news button"],
+  "s-rainbow-say": [
   [
-   "全部推荐",
-   "[data-inspect-label=\"全部推荐\"]"
+   "首图",
+   "#s-rainbow-say .c05-cover"
+  ],
+  [
+   "我有需求",
+   "#rc-new"
+  ],
+  [
+   "共同选品",
+   "#rc-pick"
+  ],
+  [
+   "社员活动",
+   "#rc-events"
+  ],
+  [
+   "我的参与",
+   "#rc-mine"
+  ],
+  [
+   "当期活动",
+   "#coop-feature button"
+  ],
+  [
+   "推荐",
+   "[data-nt=all]"
   ],
   [
    "基地溯源",
-   "[data-inspect-label=\"基地溯源\"]"
+   "[data-nt=origin]"
   ],
   [
-   "打样故事",
-   "[data-inspect-label=\"打样故事\"]"
+   "产品共创",
+   "[data-nt=craft]"
   ],
   [
-   "社员吃法",
-   "[data-inspect-label=\"社员吃法\"]"
+   "社员生活",
+   "[data-nt=eat]"
+  ],
+  [
+   "彩虹说笔记",
+   "#v3-xhs-grid [data-nid]"
   ]
  ],
  "s-coop-demand": [
   [
+   "你的需求",
+   "#coop-demand-text"
+  ],
+  [
    "提交需求",
-   "[data-inspect-label=\"提交需求\"]"
+   "#coop-form button[type=submit]"
+  ],
+  [
+   "我提过的",
+   "[data-coop-records=demand]"
+  ],
+  [
+   "支持同类需求",
+   "#coop-supports [data-support]"
+  ]
+ ],
+ "s-coop-pick": [
+  [
+   "正在征集",
+   "[data-coop-phase=open]"
+  ],
+  [
+   "往期结果",
+   "[data-coop-phase=past]"
+  ],
+  [
+   "选品图片",
+   "[data-coop-choice]"
+  ],
+  [
+   "确认选择",
+   "#coop-confirm"
+  ],
+  [
+   "更多征集",
+   "[data-poll]"
+  ]
+ ],
+ "s-coop-events": [
+  [
+   "新品试吃",
+   "[data-coop-kind=taste]"
+  ],
+  [
+   "线下活动",
+   "[data-coop-kind=meet]"
+  ],
+  [
+   "我的报名",
+   "#s-coop-events [data-coop-records=event]"
+  ],
+  [
+   "活动入口",
+   "#coop-events .c05-button"
+  ]
+ ],
+ "s-rc-history": [
+  [
+   "全部",
+   "[data-filter-record=all]"
+  ],
+  [
+   "需求",
+   "[data-filter-record=demand]"
+  ],
+  [
+   "选品",
+   "[data-filter-record=pick]"
+  ],
+  [
+   "活动",
+   "[data-filter-record=event]"
+  ],
+  [
+   "参与记录",
+   "#rc-history"
+  ]
+ ],
+ "s-coop-event": [
+  [
+   "当期活动",
+   "#coop-event-body .c05-event-media"
+  ],
+  [
+   "怎么参与",
+   "#coop-event-body .c05-steps"
+  ],
+  [
+   "报名与进度",
+   "#coop-event-foot .c05-primary"
+  ]
+ ],
+ "s-coop-about": [
+  [
+   "介绍长图",
+   ".v3-coop-about-art img"
+  ],
+  [
+   "基地入口",
+   ".v3-coop-about-art button[aria-label=\"彩虹星球自建共建基地\"]"
   ]
  ],
  "s-note-detail": [
   [
    "彩虹星球合作社 十零鸡蛋",
-   "[data-inspect-label=\"彩虹星球合作社\\ 十零鸡蛋\"]"
+   "#v3-nd-body .v3-nd-prod"
   ],
   [
    "去看看",
-   "[data-inspect-label=\"去看看\"]"
+   "#v3-nd-body .v3-nd-prod .go"
   ]
  ],
  "s-cart": [],

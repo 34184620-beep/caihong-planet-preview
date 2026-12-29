@@ -14,7 +14,7 @@ mobilePages.add(new Option('饮食记录',diaryPage.id))
 const historyPage={id:'s-scale-history',title:'测量记录',group:'健康管理'}
 allPages.push(historyPage);mobilePages.add(new Option(historyPage.title,historyPage.id))
 const pageIndex=id=>allPages.findIndex(p=>p.id===id)
-const sections=[['首页',[]],['市集与订单',[1,2,3,7,pageIndex('s-order-list')]],['小彩虹 AI',[8,9,10,11,12]],['健康管理',[allPages.indexOf(profilePage),13,14,15,pageIndex(historyPage.id),recipeIndices[0],diaryIndex,trioIndex,...recipeIndices.slice(1)]],['合作社',[4,5,6]],['我的',['s-mine','s-member-hall','s-invite-member','s-join','s-join-order','s-join-success','s-store-poster-reference','s-referral-data','s-rainbow'].map(pageIndex)]]
+const sections=[['首页',[]],['市集与订单',[1,2,3,pageIndex('s-cart'),pageIndex('s-order-list')]],['小彩虹 AI',[5,6,7,8,9]],['健康管理',[allPages.indexOf(profilePage),10,11,12,pageIndex(historyPage.id),recipeIndices[0],diaryIndex,trioIndex,...recipeIndices.slice(1)]],['合作社',[...coopIds].map(pageIndex)],['我的',['s-mine','s-member-hall','s-invite-member','s-join','s-join-order','s-join-success','s-store-poster-reference','s-referral-data','s-rainbow'].map(pageIndex)]]
 let review;let entries=[],data={},key,state='社员',preview=false
 const db='rainbow-review-01'
 try{data=JSON.parse(localStorage.getItem(db)||'{}')}catch{}
@@ -364,8 +364,22 @@ addEventListener('message',e=>{
  if(Object.hasOwn(bodyNotes,name))$('#notes').innerHTML='<h4>'+name+'</h4><p>'+bodyNotes[name]+'</p><h4>数据说明</h4><p>当前使用演示数据。分部位数值、内脏脂肪单位和基础代谢等以厂商接口为准。</p>'
  else renderNotes()
 })
+const coopTips={
+ 's-rainbow-say':'水彩进入完整介绍。四个入口分别打开需求、选品、活动和参与记录。试吃卡进入详情，彩虹说按分类查看笔记。',
+ 's-coop-demand':'填写需求或支持已有建议。「我提过的」可查看和补充，内容仅留在本机演示中。',
+ 's-coop-pick':'点选图片后确认。蔬菜可多选，同一征集再次确认会更新原记录，往期页不虚构统计。',
+ 's-coop-events':'查看试吃、线下手作及我的报名。活动均为示意，不收集联系方式。',
+ 's-rc-history':'需求、支持、选品和报名按类别回查。空白时标注示例，旧版记录只读保留。',
+ 's-coop-event':'报名或登记意向仅作本机演示，可查看进度、补充反馈和撤回。不会真实报名或付款。',
+ 's-coop-about':'保留原有介绍长图和原有分区跳转。未配套的说明仍沿用原型占位。',
+ 's-note-detail':'六张首页卡片分别打开图文笔记。旧版笔记只保留原有商品关联。'
+}
 function renderNotes(){
  $('#issues').hidden=true;$('#issues').textContent='';$('#jumpIssue').hidden=!agendaKeys.includes(key)
+ if(Object.hasOwn(coopTips,key)){
+   $('#notes').innerHTML='<h4>合作社 · 离线演示</h4><p>'+coopTips[key]+'</p>'
+   return
+ }
  if(key==='s-profile'){ $('#notes').innerHTML='<h4>建档信息</h4><p>填写性别、出生日期、身高、当前体重和活动量，选择一个健康目标后保存。已测量时可带入体重，也可手动填写。</p><p>选择减脂、增肌或健康增重时，可填写目标体重。</p>';return }
  if(key===mods[13]){$('#notes').innerHTML='<h4>数据与操作</h4><p>首页按健康目标展示今天的最新读数。点击下方指标可切换，点击主数值查看测量报告，点击「身体管理」修改目标。</p><p>变化值与昨天最后一次测量结果比较。昨天未测量时不显示变化值。周趋势见「健康周报」。</p>';return}
  if([mods[15],mods[17],'今日饮食','昨夜睡眠'].includes(key)){$('#notes').innerHTML=(key===mods[17]||key==='今日饮食')?'<h4>今日饮食</h4><p>果蔬、碳水、蛋白分别按果蔬可食重量、碳水和蛋白质克数统计。各项进度与饮食记录共用目标，三条进度条统一使用品牌绿。点击查看饮食记录。</p>':'<h4>昨夜睡眠</h4><p>手环为状态演示。点「连接手环」允许蓝牙访问，再点「同步数据」。同步前不显示时长，同步后可查看睡眠记录。可在上方切换四种连接状态。</p>';return}
@@ -430,6 +444,12 @@ addEventListener('message',e=>{
  }
 });
 frame.addEventListener('load',send)
+addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow)return
+ const id=e.data?.coopReviewReady
+ if(id&&coopIds.has(id)&&id===cur.id){send();review?.send();return}
+ if(e.data?.weeklyScreen===cur.id&&coopFrameId===cur.id&&!review?.active)send()
+})
 addEventListener('message',e=>{
  if(e.source!==frame.contentWindow||!Array.isArray(e.data?.uiSpecs))return
  if(review?.active||preview||key.startsWith('mine-')&&e.data.mineName!==key.slice(5))return

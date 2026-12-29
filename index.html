@@ -146,7 +146,7 @@ body.side-collapsed .sidebar{display:none}
     <div class="stage">
       <div class="phone-box" id="phone-box"><div class="phone-wrap" id="phone-wrap">
         <div class="phone-shell">
-          <iframe class="phone-iframe" id="proto-frame" src="prototype-mp/index.html?v=89#s-home"></iframe>
+          <iframe class="phone-iframe" id="proto-frame" src="prototype-mp/index.html?v=90#s-home"></iframe>
         </div>
         <div class="home-bar"></div>
       </div></div>
@@ -154,7 +154,9 @@ body.side-collapsed .sidebar{display:none}
   </div>
 </div>
 <script>
-const GROUPS=[{"label": "首页与市集", "pages": [{"id": "s-home", "title": "首页"}, {"id": "s-market", "title": "彩虹市集"}, {"id": "s-market-categories", "title": "商品分类与搜索"}, {"id": "s-product-detail", "title": "商品详情"}, {"id": "s-rainbow-say", "title": "合作社 · 彩虹说"}, {"id": "s-coop-demand", "title": "定制需求"}, {"id": "s-note-detail", "title": "笔记详情"}, {"id": "s-cart", "title": "购物车与结算"}]}, {"label": "健康与陪伴", "pages": [{"id": "s-ai-chat", "title": "小彩虹 AI 教练"}, {"id": "s-chat-recommend", "title": "对话推荐商品"}, {"id": "s-chat-diet", "title": "拍照记饮食"}, {"id": "s-chat-scale", "title": "体脂秤测量提醒"}, {"id": "s-chat-order", "title": "查询订单与物流"}, {"id": "s-health", "title": "健康档案"}, {"id": "s-device", "title": "智能设备管理"}, {"id": "s-task-center", "title": "健康任务中心"}]}, {"label": "我的", "pages": [{"id": "s-mine", "title": "个人中心"}, {"id": "s-member-hall", "title": "积分商城", "parent": "s-mine"}, {"id": "s-invite-member", "title": "邀请社员", "parent": "s-mine"}, {"id": "s-join", "title": "加入彩虹星球", "parent": "s-mine"}, {"id": "s-join-order", "title": "确认订单", "parent": "s-mine"}, {"id": "s-join-success", "title": "入社成功", "parent": "s-mine"}, {"id": "s-store-poster-reference", "title": "小店海报", "parent": "s-mine"}, {"id": "s-referral-data", "title": "好友风云榜", "parent": "s-mine"}, {"id": "s-order-list", "title": "我的订单"}, {"id": "s-rainbow", "title": "我的彩虹值"}]}];
+const GROUPS=[{"label": "首页与市集", "pages": [{"id": "s-home", "title": "首页"}, {"id": "s-market", "title": "彩虹市集"}, {"id": "s-market-categories", "title": "商品分类与搜索"}, {"id": "s-product-detail", "title": "商品详情"}, {"id": "s-cart", "title": "购物车与结算"}]}, {"label": "健康与陪伴", "pages": [{"id": "s-ai-chat", "title": "小彩虹 AI 教练"}, {"id": "s-chat-recommend", "title": "对话推荐商品"}, {"id": "s-chat-diet", "title": "拍照记饮食"}, {"id": "s-chat-scale", "title": "体脂秤测量提醒"}, {"id": "s-chat-order", "title": "查询订单与物流"}, {"id": "s-health", "title": "健康档案"}, {"id": "s-device", "title": "智能设备管理"}, {"id": "s-task-center", "title": "健康任务中心"}]}, {"label": "合作社", "pages": [{"id": "s-rainbow-say", "title": "合作社 · 彩虹说"}, {"id": "s-coop-demand", "title": "我有需求"}, {"id": "s-coop-pick", "title": "共同选品"}, {"id": "s-coop-events", "title": "社员活动"}, {"id": "s-rc-history", "title": "我的参与"}, {"id": "s-coop-event", "title": "活动详情"}, {"id": "s-coop-about", "title": "了解合作社"}, {"id": "s-note-detail", "title": "彩虹说笔记详情"}]}, {"label": "我的", "pages": [{"id": "s-mine", "title": "个人中心"}, {"id": "s-member-hall", "title": "积分商城", "parent": "s-mine"}, {"id": "s-invite-member", "title": "邀请社员", "parent": "s-mine"}, {"id": "s-join", "title": "加入彩虹星球", "parent": "s-mine"}, {"id": "s-join-order", "title": "确认订单", "parent": "s-mine"}, {"id": "s-join-success", "title": "入社成功", "parent": "s-mine"}, {"id": "s-store-poster-reference", "title": "小店海报", "parent": "s-mine"}, {"id": "s-referral-data", "title": "好友风云榜", "parent": "s-mine"}, {"id": "s-order-list", "title": "我的订单"}, {"id": "s-rainbow", "title": "我的彩虹值"}]}];
+const coopIds=new Set(GROUPS.find(g=>g.label==='合作社').pages.map(p=>p.id));
+let coopFrameId=null;
 const list=document.getElementById('page-list');
 const frame=document.getElementById('proto-frame');
 const allPages=[];
@@ -204,11 +206,8 @@ mobilePages.onchange=()=>{const p=allPages.find(p=>p.id===mobilePages.value);if(
 let joinCheckout=null;let mineOrigin=false;let orderTab=0,ledgerReturn=null,sourceOrder=new URLSearchParams(location.search).get("sourceOrder");let mineView=new URLSearchParams(location.search).get('preview')==='user'?'user':'member',mallState=null,detail=false,newUser=false;
 const personalIds={2:'s-invite-member',4:'s-join',5:'s-join-order',6:'s-join-success',7:'s-store-poster-reference',8:'s-referral-data'};
 function personalAction(action){frame.contentWindow.postMessage({personalAction:action},'*')}
-function goPage(p,withinPersonal=false,joined=false,joinProduct=false){
-  if(cur?.id==='s-mine'&&p.id!=='s-mine')mineOrigin=true;
-  if(p.id==='s-mine'||p.id==='s-home')mineOrigin=false;
-  if(joinProduct&& cur?.id!=='s-join-success')mineView='user';
-  const fromSuccess=cur?.id==="s-join-success";
+// 评审目录和手机内的页面切换共用标题、选中态及地址，不重载合作社中的表单。
+function syncPage(p){
   cur=p;window.refreshUI?.(p);
   if(p.parent && branchToggles.has(p.parent)) setBranchExpanded(p.parent,true);
   mobilePages.value=p.id;
@@ -221,6 +220,24 @@ function goPage(p,withinPersonal=false,joined=false,joinProduct=false){
  role.hidden=p.id!=='s-mine'
  role.value=mineView
  role.onchange=()=>{mineView=role.value;goPage(cur)}
+  // 某些本地文件环境禁止替换历史记录。即使锚点也受限，目录和页面仍可切换。
+  try{history.replaceState(null,'','#'+p.id)}catch{try{location.hash='#'+p.id}catch{}}
+  fitPhone();
+}
+function goPage(p,withinPersonal=false,joined=false,joinProduct=false){
+  if(cur?.id==='s-mine'&&p.id!=='s-mine')mineOrigin=true;
+  if(p.id==='s-mine'||p.id==='s-home'||(coopIds.has(p.id)&&p.id!=='s-rainbow-say'))mineOrigin=false;
+  if(joinProduct&& cur?.id!=='s-join-success')mineView='user';
+  const fromSuccess=cur?.id==="s-join-success";
+  const keepCoopFrame=coopFrameId&&coopIds.has(p.id);
+  syncPage(p);
+  if(keepCoopFrame){
+    try{
+      frame.contentWindow.postMessage({coopReviewJump:p.id},'*');
+      return;
+    }catch{/* 若宿主拒绝消息，沿用下方独立页面直达。 */}
+  }
+  coopFrameId=null;
   const personalKey=Object.keys(personalIds).find(k=>personalIds[k]===p.id);
   if(p.id==='s-mine'){
     setBranchExpanded('s-mine',true);
@@ -233,12 +250,22 @@ function goPage(p,withinPersonal=false,joined=false,joinProduct=false){
   }else{
     frame.src=`prototype-mp/index.html?p=${p.id}&preview=${mineView}${joinProduct?'&product='+encodeURIComponent(joinProduct)+'&fromJoin=1'+(fromSuccess?'&success=1':''):''}${mineOrigin?'&mineOrigin=1':''}&v=${Date.now()}#${p.id}`;
   }
-  fitPhone();
-  history.replaceState(null,'','#'+p.id);
 }
 addEventListener('message',event=>{
   if(event.source!==frame.contentWindow)return;
   const msg=event.data||{},jump=id=>goPage(allPages.find(x=>x.id===id));
+  if(msg.weeklyScreen){
+    const id=msg.weeklyScreen;
+    const inside=coopIds.has(id);
+    const leaving=coopIds.has(cur.id)&&coopFrameId&&['s-home','s-market','s-product-detail','s-ai-chat'].includes(id);
+    // 在当前手机内返回首页或市集后仍可复用同一份内存记录。
+    coopFrameId=inside||coopFrameId?id:null;
+    if((inside||leaving)&&id!==cur.id){
+      const target=allPages.find(x=>x.id===id);
+      if(target)syncPage(target);
+    }
+    return;
+  }
   if(cur.id==='s-join-success'){newUser=true;mineView='member'}
   if(['s-join','s-join-success'].includes(cur.id)&&msg.joinProduct==='p-scale')return goPage(allPages.find(x=>x.id==='s-product-detail'),false,false,msg.joinProduct)
   if(msg.switchMine){mineView=mineView==='user'?'member':'user';jump('s-mine');return}
@@ -296,7 +323,7 @@ function setSideCollapsed(collapsed){
 }
 sideFold.onclick=()=>setSideCollapsed(!document.body.classList.contains('side-collapsed'));
 </script>
-<script src="visual-review.js?v=84"></script><script src="meeting.js?v=89"></script></body>
+<script src="visual-review.js?v=90"></script><script src="meeting.js?v=90"></script></body>
 </html>
 
 

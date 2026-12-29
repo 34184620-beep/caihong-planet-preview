@@ -6067,8 +6067,6 @@ body:not([data-role=user]) #v3-mk-grid .v3-dp{min-height:calc(var(--amount-size)
 .v3-demand-list progress::-webkit-progress-bar{background:#E7EBDD}
 .v3-demand-list progress::-webkit-progress-value{background:#4F7C32}
 .v3-demand-list progress::-moz-progress-bar{background:#4F7C32}
-#s-coop-demand textarea{display:block;width:100%;margin:8px 0 12px;padding:10px;border:1px solid #DFE9CA;border-radius:8px;font:inherit;resize:vertical}
-#s-coop-demand .v3-box p{margin:6px 0 12px}
 .v3-coop-catalog button{display:block;text-align:left;width:100%;padding:9px 0;border-bottom:1px solid #EDF0E8;font-size:13px;color:#35551F}
 .v3-coop-camera-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .v3-coop-camera-grid button{display:grid;gap:5px;text-align:left;background:#EFF3E9;border-radius:8px;padding:8px;font-size:12px}
@@ -6617,39 +6615,30 @@ body:not([data-role=user]) #v3-mk-grid .v3-dp{min-height:calc(var(--amount-size)
   </div>
 </section>
 
-<!-- ============ 3. 社区 · 彩虹说（一级底栏页，小红书双列瀑布流） ============ -->
-<section class="screen has-tabbar" id="s-rainbow-say" data-title="合作社 · 彩虹说" data-group="V3 核心主流程">
+<!-- 合作社 · 03 首页，图片、按钮和筛选均为独立元素 -->
+<section class="screen has-tabbar c05" id="s-rainbow-say" data-title="合作社 · 彩虹说" data-group="合作社">
   <div class="status-bar" data-time="9:41"></div>
-  <div style="height:44px;display:flex;align-items:center;justify-content:center;background:#fff;flex:none;font-size:17px;font-weight:800;color:#2B1D17">合作社</div>
+  <div class="nav-bar"><span class="title">合作社</span></div>
   <div class="scroll v3-coop-scroll">
-
-    <button class="v3-coop-cover is-life" aria-label="AI时代我们这样生活，了解合作社" onclick="App.go('s-coop-about')"><img src="assets/coop-life-brush.webp" alt="AI时代我们这样生活"></button>
-    <section class="co-block">
-      <header><h3>反向定制</h3><button id="rc-mine" onclick="App.go('s-rc-history')">我的参与 ›</button></header>
-      <div id="rc-track"></div>
-      <div id="rc-dots"><button aria-label="早餐燕麦"></button><button aria-label="家庭装鸡蛋"></button><button aria-label="小米"></button></div>
-      <button id="rc-new" onclick="App.go('s-coop-demand')">你还希望我们定制什么？<span>＋</span></button>
-    </section>
-    <section class="co-block"><header><h3>谁在为我们生产食物</h3><small>基地走访</small></header>
-      <div id="coop-farms">
-        <button data-farm="11"><img src="assets/farm-11.jpg" alt="">走进番茄大棚</button>
-        <button data-farm="09"><img src="assets/farm-09.jpg" alt="">梨园里的两个人</button>
-        <button data-farm="05"><img src="assets/farm-05.jpg" alt="">林下养鸡的日子</button>
-      </div>
-    </section>
-    <section class="co-block co-news"><header><h3>合作社动态</h3></header>
-      <button onclick="v3OpenNote('n-spinach-1')"><small>产地</small>霜打菠菜，从采摘到发货</button>
-      <button onclick="v3OpenNote('n-toast-1')"><small>打样</small>做一款吐司，为什么换了三轮黄油？</button>
-      <button onclick="v3OpenNote('n-life-1')"><small>社务</small>彩虹星球的选品底线</button>
-    </section>
-    <h3 class="v3-coop-feed-title">彩虹说</h3>
-  <div class="v3-xhs-tabs" id="v3-xhs-tabs">
-    <button class="on" data-nt="all">全部推荐</button>
-    <button data-nt="origin">基地溯源</button>
-    <button data-nt="craft">打样故事</button>
-    <button data-nt="eat">社员吃法</button>
-  </div>
-    <div class="v3-xhs-grid" id="v3-xhs-grid"></div>
+    <button class="c05-cover" data-coop-go="s-coop-about" aria-label="AI时代我们这样生活，了解合作社">
+      <img src="assets/coop-life-brush.webp" width="1774" height="887" alt="AI时代，我们这样生活">
+      <span>了解合作社<i class="c05-next"></i></span>
+    </button>
+    <nav class="c05-shortcuts" aria-label="合作社快捷入口">
+      <button id="rc-new" data-coop-go="s-coop-demand"><img src="coop05/demand.svg" alt="">我有需求</button>
+      <button id="rc-pick" data-coop-go="s-coop-pick"><img src="coop05/choice.svg" alt="">共同选品</button>
+      <button id="rc-events" data-coop-go="s-coop-events"><img src="coop05/events.svg" alt="">社员活动</button>
+      <button id="rc-mine" data-coop-go="s-rc-history"><img src="coop05/history.svg" alt="">我的参与</button>
+    </nav>
+    <div id="coop-feature"></div>
+    <h2 class="c05-feed-title">彩虹说</h2>
+    <div id="v3-xhs-tabs" class="c05-tabs c05-feed-tabs" role="group" aria-label="彩虹说分类">
+      <button data-nt="all" aria-pressed="true">推荐</button>
+      <button data-nt="origin" aria-pressed="false">基地溯源</button>
+      <button data-nt="craft" aria-pressed="false">产品共创</button>
+      <button data-nt="eat" aria-pressed="false">社员生活</button>
+    </div>
+    <div id="v3-xhs-grid" class="c05-feed"></div>
   </div>
 </section>
 
@@ -6658,27 +6647,68 @@ body:not([data-role=user]) #v3-mk-grid .v3-dp{min-height:calc(var(--amount-size)
   <div class="status-bar"></div><div class="nav-bar" data-title="基地走访"></div>
   <div class="scroll" style="overflow:auto"><img id="coop-print" onclick="this.classList.toggle('zoom')"></div>
 </section>
-<section class="screen" id="s-rc-history" data-title="我的参与" data-group="V3 核心主流程">
-<div class="status-bar"></div><div class="nav-bar" data-title="我的参与"></div>
-<div class="scroll rc-body" id="rc-history"></div></section>
-<section class="screen" id="s-rc-detail" data-title="反向定制" data-group="V3 核心主流程">
-<div class="status-bar"></div><div class="nav-bar" data-title="反向定制"></div>
-<div class="scroll rc-body" id="rc-detail"></div></section>
-<section class="screen" id="s-coop-demand" data-title="定制需求" data-group="V3 核心主流程">
-  <div class="status-bar" data-time="9:41"></div>
-  <div class="nav-bar" data-title="定制需求"></div>
-  <div class="scroll">
-    <div class="v3-plan-hero"><h2>你提需求，合作社找产地</h2><p>合作社汇总相近需求，结合产地供应和起订量，评估能否打样。有了样品，再邀请大家试吃反馈。</p></div>
-    <div class="v3-box">
-      <h4>说说你想定制的食材</h4>
-      <p>预览期间，需求仅保存在本机。</p>
-      <form id="coop-form">
-        <label for="coop-demand-text">你的需求</label>
-        <textarea id="coop-demand-text" name="demand" rows="3" maxlength="300" required placeholder="比如：想要配料简单、独立小包装的早餐面包"></textarea>
-        <button class="btn-light" type="submit">提交需求</button>
-      </form>
-    </div>
+<section class="screen c05" id="s-coop-demand" data-title="我有需求" data-group="合作社">
+  <div class="status-bar"></div><div class="nav-bar" data-title="我有需求"></div>
+  <div class="scroll c05-body">
+    <div class="c05-question"><label for="coop-demand-text">想买什么，或想改进什么？</label><img src="coop05/bird.png" alt=""></div>
+    <form id="coop-form" novalidate autocomplete="off">
+      <div class="c05-field">
+        <textarea id="coop-demand-text" rows="4" maxlength="300" required placeholder="比如，想要适合两个人的小份蔬菜箱，&#10;每样少一点，种类多一点。" aria-describedby="coop-private"></textarea>
+        <div><small id="coop-private">本机演示，请勿填写个人信息</small><output for="coop-demand-text" id="coop-count">0 / 300</output></div>
+      </div>
+      <button class="c05-primary" type="submit">提交需求</button>
+    </form>
+    <div class="c05-heading"><h2>大家的需求</h2><button class="c05-link" data-coop-records="demand">我提过的<i class="c05-next"></i></button></div>
+    <div id="coop-supports"></div>
   </div>
+</section>
+
+<section class="screen c05" id="s-coop-pick" data-title="共同选品" data-group="合作社">
+  <div class="status-bar"></div><div class="nav-bar" data-title="共同选品"></div>
+  <div class="scroll c05-body">
+    <div class="c05-tabs" role="group" aria-label="征集进度">
+      <button data-coop-phase="open" aria-pressed="true">正在征集</button>
+      <button data-coop-phase="past" aria-pressed="false">往期结果</button>
+    </div>
+    <div id="coop-polls"></div>
+  </div>
+</section>
+
+<section class="screen c05" id="s-coop-events" data-title="社员活动" data-group="合作社">
+  <div class="status-bar"></div><div class="nav-bar" data-title="社员活动"></div>
+  <div class="scroll c05-body">
+    <div class="c05-tabs c05-event-tabs" role="group" aria-label="活动类型">
+      <button data-coop-kind="all" aria-pressed="true">全部</button>
+      <button data-coop-kind="taste" aria-pressed="false">新品试吃</button>
+      <button data-coop-kind="meet" aria-pressed="false">线下活动</button>
+      <button class="c05-link" data-coop-records="event">我的报名<i class="c05-next"></i></button>
+    </div>
+    <div id="coop-events"></div>
+  </div>
+</section>
+
+<section class="screen c05" id="s-rc-history" data-title="我的参与" data-group="合作社">
+  <div class="status-bar"></div><div class="nav-bar" data-title="我的参与"></div>
+  <div class="scroll c05-body">
+    <div class="c05-tabs c05-record-tabs" role="group" aria-label="按参与方式筛选">
+      <button data-filter-record="all" aria-pressed="true">全部</button>
+      <button data-filter-record="demand" aria-pressed="false">需求</button>
+      <button data-filter-record="pick" aria-pressed="false">选品</button>
+      <button data-filter-record="event" aria-pressed="false">活动</button>
+    </div>
+    <div id="rc-history"></div>
+  </div>
+</section>
+
+<section class="screen c05" id="s-coop-event" data-title="活动详情" data-group="合作社">
+  <div class="status-bar"></div><div class="nav-bar" data-title="活动详情"></div>
+  <div class="scroll c05-body" id="coop-event-body"></div>
+  <div id="coop-event-foot"></div>
+</section>
+
+<section class="screen c05" id="s-rc-detail" data-title="反向定制记录" data-group="合作社">
+  <div class="status-bar"></div><div class="nav-bar" data-title="反向定制记录"></div>
+  <div class="scroll c05-body" id="rc-detail"></div>
 </section>
 
 <section class="screen" id="s-coop-about" data-title="了解合作社" data-group="V3 核心主流程">
@@ -6714,7 +6744,7 @@ body:not([data-role=user]) #v3-mk-grid .v3-dp{min-height:calc(var(--amount-size)
   <div class="scroll">
     <div class="v3-box"><h4>有机蛋鸡养殖基地</h4><button class="btn-light" data-coop-camera="egg">查看基地机位 ›</button></div>
     <div class="v3-box"><h4>有机山林黑猪养殖基地</h4><button class="btn-light" data-coop-camera="pig">查看基地机位 ›</button></div>
-    <div class="v3-box"><p>暂无更多基地信息</p></div>
+    <div class="v3-box"><p>完整基地名录待补充。</p></div>
   </div>
 </section>
 
@@ -6738,7 +6768,7 @@ body:not([data-role=user]) #v3-mk-grid .v3-dp{min-height:calc(var(--amount-size)
 
 <section class="screen" id="s-coop-entry" data-title="合作社介绍" data-group="V3 核心主流程">
   <div class="status-bar" data-time="9:41"></div><div class="nav-bar" data-title="合作社介绍"></div>
-  <div class="scroll"><div class="v3-box"><h4 id="v3-coop-entry-title"></h4><p>暂无详细介绍</p></div></div>
+  <div class="scroll"><div class="v3-box"><h4 id="v3-coop-entry-title"></h4><p>详细内容待补充。</p></div></div>
 </section>
 
 <link rel="stylesheet" href="weekly.css?v=5"><script src="weekly.js?v=78"></script>
@@ -7281,33 +7311,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     zone.querySelector('.dealHead').classList.toggle('stuck',zone.getBoundingClientRect().top-$('s-home').getBoundingClientRect().top<=78);
   }
   dealScroll.addEventListener('scroll',dockCart,{passive:true});addEventListener('load',dockCart);
-  /* ---------- 彩虹说（小红书双列瀑布流 + 笔记详情挂车） ---------- */
-  let noteTab='all';
-  function renderNotes(){
-    const cardHtml=n=>`<div class="v3-xhs-card" data-nid="${n.id}">
-        <div class="cov" style="height:${n.h}px" data-p="${n.p}"></div>
-        <div class="bd">
-          <div class="tt">${n.title}</div>
-          <div class="au"><img src="${n.av}" alt=""><span>${n.author}</span><span>♥ ${n.likes}</span></div>
-        </div>
-      </div>`;
-    const L=NOTES.filter(n=>noteTab==='all'||n.type===noteTab);
-    $('v3-xhs-grid').innerHTML=L.map(cardHtml).join('');
-    fillP($('v3-xhs-grid'));
-  }
-  $('v3-xhs-tabs').onclick=e=>{
-    const b=e.target.closest('[data-nt]'); if(!b) return;
-    noteTab=b.dataset.nt;
-    $('v3-xhs-tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-    renderNotes();
-  };
+  /* 合作社和原有商品详情使用同一套笔记路由。 */
+  const coop=window.Coop05.install(App,NOTES,openNote);
+  const renderNotes=coop.renderNotes;
+  window.v3CoopNotes=coop.allNotes;
   function openNote(id){
     App.state.curNoteId=id;
     App.go('s-note-detail');
   }
   window.v3OpenNote=openNote;
-  $('v3-xhs-grid').onclick=e=>{const c=e.target.closest('[data-nid]');if(c)openNote(c.dataset.nid)};
   App.on('s-note-detail',()=>{
+    if(coop.renderDetail(App.state.curNoteId))return;
     const n=NOTES.find(x=>x.id===App.state.curNoteId)||NOTES[0];
     const prod=n.prodId?CATALOG.find(x=>x.id===n.prodId):null;
     $('v3-nd-body').innerHTML=`
@@ -7328,14 +7342,6 @@ document.addEventListener('DOMContentLoaded',()=>{
     fillP($('v3-nd-body'));
   });
 
-  $('coop-farms').onclick=e=>{
-    const b=e.target.closest('[data-farm]');if(!b)return;
-    $('coop-print').src='assets/story-'+b.dataset.farm+'.jpg';
-    $('coop-print').alt=b.textContent;
-    $('coop-print').classList.remove('zoom');
-    App.go('s-farm-print');
-    $('coop-print').parentNode.scrollTo(0,0);
-  };
   $('s-coop-about').addEventListener('click',event=>{
     const entry=event.target.closest('[data-coop-entry]');
     if(!entry) return;
@@ -7352,7 +7358,6 @@ document.addEventListener('DOMContentLoaded',()=>{
     const camera=event.target.closest('[data-camera-name]');
     if(camera) App.toast(camera.dataset.cameraName+'暂不可看');
   });
-  App.on('s-rainbow-say',renderNotes);
 
   /* ---------- 市集（彩虹严选 · 横向商品分类，严防好物馆商品混入主站） ---------- */
   const CATS=[['all','全部商品'],['breakfast','营养早餐'],['produce','水果蔬菜'],['protein','优质蛋白'],['pantry','米面粮油'],['bakery','面点烘焙'],['drinks','坚果饮品'],['beauty','纯净美妆'],['lifestyle','生活好物']];
@@ -7671,7 +7676,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div class="v3-say-box">
         <div class="v3-say-hd">
           <b>🌱 彩虹说 · ${linkedNotes.length} 篇溯源与实测</b>
-          <button onclick="App.go('s-rainbow-say')">全部笔记 ›</button>
+          <button onclick="window.v3CoopNotes()">全部笔记 ›</button>
         </div>
         <div class="v3-say-row">${linkedNotes.map(n=>`
           <div class="v3-note-mini" onclick="window.v3OpenNote('${n.id}')">
@@ -8580,7 +8585,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 #s-home .v3-macro-row progress::-webkit-progress-value{background:#A9D45F}
 @media(prefers-reduced-motion:reduce){#liteFill{transition:none}}
 </style>
-<link rel="stylesheet" href="customize.css"><script src="customize.js"></script><script src="measure.js"></script><script src="profile.js?v=74"></script><script src="hero.js?v=89"></script><script src="../inspect-item.js"></script><link rel="stylesheet" href="product-share.css"><script src="product-share.js"></script><style>#s-cart,#s-cart .scroll,#s-cart .nav-bar{background:white;color:#2b1d17}
+<script src="coop05/coop.js?v=05"></script><script src="measure.js"></script><script src="profile.js?v=74"></script><script src="hero.js?v=89"></script><script src="../inspect-item.js"></script><link rel="stylesheet" href="product-share.css"><script src="product-share.js"></script><style>#s-cart,#s-cart .scroll,#s-cart .nav-bar{background:white;color:#2b1d17}
 #s-cart [hidden]{display:none!important}
 #s-cart .nav-bar .title{font-size:18px;font-weight:600}
 #cartManage{display:block;margin:4px 16px 0 auto;height:30px;font-size:14px;color:#2b1d17}
@@ -8828,5 +8833,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 #s-trio .pnTip{background:#fff}
 #s-trio .pnTip p{margin:0;font-size:14px;line-height:21px;font-weight:500;color:#000}
 </style>
+<link rel="stylesheet" href="coop05/coop.css?v=05">
 </body>
 </html>
